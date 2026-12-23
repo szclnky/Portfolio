@@ -6,3 +6,6 @@ PORTFOLIO_PROMPT.md
 Thumbs.db
 .vscode/
 .vercel
+
+.vercel
+.env*
