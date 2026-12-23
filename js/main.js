@@ -16,10 +16,10 @@
 
   /* ---------- Projects (edit these for the case-study modal) ---------- */
   const PROJECTS = [
-    { num: 'Archive (01)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ What you did — solo, team lead, front-end… ]', stack: '[ HTML, CSS, JavaScript… ]', challenge: '[ One hard thing and how you solved it. ]', result: '[ The outcome, or what you learned. ]', code: '#', live: '#' },
-    { num: 'Archive (02)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ Your role. ]', stack: '[ Tech stack. ]', challenge: '[ Key challenge. ]', result: '[ Result. ]', code: '#', live: '#' },
-    { num: 'Archive (03)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ Your role. ]', stack: '[ Tech stack. ]', challenge: '[ Key challenge. ]', result: '[ Result. ]', code: '#', live: '#' },
-    { num: 'Archive (04)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ Your role. ]', stack: '[ Tech stack. ]', challenge: '[ Key challenge. ]', result: '[ Result. ]', code: '#', live: '#' }
+    { num: 'Archive (01)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ What you did — solo, team lead, front-end… ]', stack: '[ HTML, CSS, JavaScript… ]', challenge: '[ One hard thing and how you solved it. ]', result: '[ The outcome, or what you learned. ]', code: 'https://github.com/szclnky', live: '#' },
+    { num: 'Archive (02)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ Your role. ]', stack: '[ Tech stack. ]', challenge: '[ Key challenge. ]', result: '[ Result. ]', code: 'https://github.com/szclnky', live: '#' },
+    { num: 'Archive (03)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ Your role. ]', stack: '[ Tech stack. ]', challenge: '[ Key challenge. ]', result: '[ Result. ]', code: 'https://github.com/szclnky', live: '#' },
+    { num: 'Archive (04)', title: 'Project title', problem: '[ The problem this project solves. ]', role: '[ Your role. ]', stack: '[ Tech stack. ]', challenge: '[ Key challenge. ]', result: '[ Result. ]', code: 'https://github.com/szclnky', live: '#' }
   ];
 
   /* Formspree form ID — leave as is to run the form in demo mode. */
@@ -66,73 +66,19 @@
   });
 
   /* =========================================================
-     Intro — break the seal
+     Hero entrance — "Port" and "folio" are written in, the bow settles
      ========================================================= */
-  const intro = $('#intro');
-  let introPlaying = false;
-
-  function endIntro() {
-    intro.classList.add('is-done');
-    root.classList.remove('intro-lock');
-    if (lenis) lenis.start();
-    try { sessionStorage.setItem('letter-opened', '1'); } catch (_) {}
-    heroIn();
-    if (hasGSAP) ScrollTrigger.refresh();
-  }
-
-  function openIntro() {
-    if (introPlaying) return;
-    introPlaying = true;
-    if (reduce || !hasGSAP) {
-      intro.style.transition = 'opacity .3s';
-      intro.style.opacity = '0';
-      setTimeout(endIntro, reduce ? 0 : 300);
-      return;
-    }
-    const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: endIntro });
-    tl.to('.seal-btn', { scale: 0.86, duration: 0.18, ease: 'power2.out' })
-      .to('.seal-btn', { scale: 0.3, rotation: -25, opacity: 0, duration: 0.45, ease: 'power2.in' })
-      .to('.intro__actions, .intro__label', { opacity: 0, duration: 0.4 }, '<')
-      .to('.envelope__flap', { rotationX: 180, duration: 0.9, transformPerspective: 1400 }, '-=0.1')
-      .set('.envelope__flap', { zIndex: 0 })
-      .to('.envelope__letter', { yPercent: -48, duration: 1.0, ease: 'power3.out' }, '-=0.25')
-      .to('.curtain--left', { xPercent: -104, duration: 1.7, ease: 'power3.inOut' }, '-=0.35')
-      .to('.curtain--right', { xPercent: 104, duration: 1.7, ease: 'power3.inOut' }, '<')
-      .to('.curtain', { skewX: (i) => (i ? -1.5 : 1.5), duration: 0.85, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '<')
-      .to('.envelope', { y: -30, scale: 0.94, opacity: 0, duration: 0.9, ease: 'power2.in' }, '-=0.6')
-      .to(intro, { opacity: 0, duration: 0.6, ease: 'power2.out' }, '-=0.3');
-  }
-
-  let seen = false;
-  try { seen = sessionStorage.getItem('letter-opened') === '1'; } catch (_) {}
-
-  if (!intro || seen) {
-    if (intro) intro.classList.add('is-done');
-    requestAnimationFrame(heroIn);
-  } else {
-    root.classList.add('intro-lock');
-    if (lenis) lenis.stop();
-    $('.seal-btn', intro).addEventListener('click', openIntro);
-    $('.intro__skip', intro).addEventListener('click', endIntro);
-    if (hasGSAP && !reduce) {
-      gsap.from('.envelope', { y: 40, opacity: 0, duration: 1.2, ease: 'power3.out', delay: 0.2 });
-      gsap.from('.intro__label, .intro__actions', { opacity: 0, duration: 1, delay: 0.7, stagger: 0.15 });
-    }
-  }
-
-  /* =========================================================
-     Hero entrance — the name writes itself
-     ========================================================= */
-  let heroDone = false;
   function heroIn() {
-    if (heroDone || !hasGSAP || reduce) return;
-    heroDone = true;
+    if (!hasGSAP || reduce) return;
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('.hero__name', { clipPath: 'inset(-10% 100% -20% 0)' }, { clipPath: 'inset(-10% 0% -20% 0)', duration: 2.4, ease: 'power2.inOut' })
-      .from('.hero .eyebrow', { y: 16, opacity: 0, duration: 0.8 }, 0.2)
-      .from('.hero__role', { y: 16, opacity: 0, duration: 0.9 }, 1.1)
-      .from('.hero__aside > *', { y: 24, opacity: 0, duration: 1, stagger: 0.12 }, 1.3);
+    tl.from('.hero__kicker', { y: 14, opacity: 0, duration: 0.9 }, 0.1)
+      .fromTo('.hero__word', { clipPath: 'inset(100% -5% -5% -5%)', yPercent: 18 }, { clipPath: 'inset(-5% -5% -5% -5%)', yPercent: 0, duration: 1.4, ease: 'power3.out' }, 0.2)
+      .from('.hero__welcome', { autoAlpha: 0, x: -16, duration: 1.2, ease: 'power2.out' }, 1.0)
+      .from('.hero__ribbon', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 1.2)
+      .to('.hero__ribbon', { keyframes: { rotation: [8, -6, 14, -2, 10, 8] }, duration: 1.1, ease: 'sine.inOut', transformOrigin: '50% 20%' }, '>-0.1')
+      .from('.hero__foot > *', { y: 22, opacity: 0, duration: 1, stagger: 0.12 }, 1.7);
   }
+  requestAnimationFrame(heroIn);
 
   /* =========================================================
      Nav — hide on scroll down, show on scroll up; mobile menu
@@ -168,6 +114,7 @@
     const past = hero ? y > hero.offsetTop + hero.offsetHeight * 0.6 : y > 400;
     nav.classList.toggle('is-hidden', past && y > lastY + 2 && !nav.contains(d.activeElement));
     if (y < lastY - 2) nav.classList.remove('is-hidden');
+    nav.classList.toggle('is-scrolled', y > 8);
     lastY = y;
   };
   addEventListener('scroll', onScrollNav, { passive: true });
@@ -250,7 +197,7 @@
     }
   }
   function closeCase() { if (dialog.open) dialog.close(); }
-  $$('.folder__open').forEach((b) => b.addEventListener('click', () => openCase(+b.dataset.project, b)));
+  $$('[data-project]').forEach((b) => b.addEventListener('click', () => openCase(+b.dataset.project, b)));
   if (dialog) {
     $('.case__close').addEventListener('click', closeCase);
     dialog.addEventListener('click', (e) => { if (e.target === dialog) closeCase(); });
@@ -363,7 +310,7 @@
 
   /* generic reveals — once, never replayed */
   $$('[data-reveal]').forEach((el) => {
-    gsap.from(el, { y: 32, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    gsap.fromTo(el, { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
 
   /* giant background words drift slower than content */
@@ -371,34 +318,34 @@
     gsap.fromTo(el, { xPercent: 6 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* hero hand-off: name eases back as About rises over it */
-  gsap.to('.hero__grid', { yPercent: 18, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  /* Hero — scrolling pulls "Port" and "folio" apart and lets the page breathe */
+  const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
+  gsap.to('.hero__word', { yPercent: 12, letterSpacing: '0.02em', ease: 'none', scrollTrigger: heroST });
+  gsap.to('.hero__foot, .hero__kicker', { y: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: 0.6 } });
 
-  /* About — oval frame unmasks the photo; photo parallax inside */
-  gsap.fromTo('.portrait', { clipPath: 'ellipse(16% 13% at 50% 50%)' }, {
-    clipPath: 'ellipse(72% 72% at 50% 50%)', ease: 'none',
-    scrollTrigger: { trigger: '.portrait-wrap', start: 'top 90%', end: 'center 55%', scrub: 0.6 }
-  });
-  gsap.from('.portrait__lace', { rotation: -6, scale: 0.92, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.portrait-wrap', start: 'top 90%', end: 'center 60%', scrub: 0.6 } });
-  const portraitImg = $('.portrait img');
-  if (portraitImg) gsap.fromTo(portraitImg, { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.portrait-wrap', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-  /* count-ups (only when the stat holds a real number) */
-  $$('[data-count]').forEach((el) => {
-    const n = parseFloat(el.textContent.replace(/[^\d.]/g, ''));
-    if (!isFinite(n) || /\[/.test(el.textContent)) return;
-    const obj = { v: 0 };
-    gsap.to(obj, { v: n, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => { el.textContent = pad(Math.round(obj.v)); } });
+  /* About — the sheets fan out, the clip drops on, the notes are written and the arrows drawn */
+  const snapTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.snap', start: 'top 85%', end: 'center 50%', scrub: 0.7 } });
+  snapTl.fromTo('.snap__sheet--back', { rotation: 0, xPercent: 0 }, { rotation: -7, xPercent: -4, duration: 1 }, 0)
+    .fromTo('.snap__sheet--mid', { rotation: 0, xPercent: 0 }, { rotation: 4.5, xPercent: 3, duration: 1 }, 0)
+    .fromTo('.snap__photo', { y: 40, rotation: 2 }, { y: 0, rotation: -1, duration: 1 }, 0)
+    .fromTo('.snap__clip', { y: -60, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: -12, duration: 0.5 }, 0.45);
+  $$('.snap__label').forEach((g, i) => {
+    snapTl.fromTo($('text', g), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 0.7 + i * 0.22)
+      .fromTo($('path', g), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4 }, 0.8 + i * 0.22)
+      .fromTo($('use', g), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.15 + i * 0.22);
   });
 
-  /* Skills — swatches laid down like fabric samples */
+  /* Skills — scroll-driven: each row's rule draws, then swatches are laid down one by one */
   $$('.swatch-row').forEach((row) => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } });
-    tl.from(row, { borderTopColor: 'rgba(250,246,238,0)', duration: 0.8 })
-      .from($('.swatch-row__label', row), { x: -20, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0)
-      .from($$('.swatches li', row), {
-        y: 30, opacity: 0, rotation: (i) => (i % 2 ? 7 : -7), duration: 0.9, stagger: 0.07, ease: 'power3.out'
-      }, 0.1);
+    const items = $$('.swatches li', row);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 52%', scrub: 0.6 }
+    });
+    tl.fromTo($('.swatch-row__rule', row), { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 0)
+      .fromTo($('.swatch-row__label', row), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, 0)
+      .fromTo(items, { y: 46, opacity: 0, rotation: (i) => (i % 2 ? 10 : -10) },
+        { y: 0, opacity: 1, rotation: 0, duration: 0.5, stagger: 0.09 }, 0.1);
   });
 
   /* Projects — pinned horizontal archive on large screens */
@@ -412,20 +359,13 @@
     const tween = gsap.to(track, {
       x: () => -dist(), ease: 'none',
       scrollTrigger: {
-        trigger: archive, start: 'top top', end: () => '+=' + dist(),
+        trigger: archive, start: 'center center', end: () => '+=' + dist(),
         pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
         onUpdate: (self) => {
           const n = visibleFolders().length;
           setCount(Math.min(n, Math.round(self.progress * (n - 1)) + 1));
         }
       }
-    });
-    // each polaroid slides out a little as its folder reaches centre
-    folders.forEach((f) => {
-      gsap.fromTo($('.polaroid', f), { y: 0 }, {
-        y: -18, ease: 'none',
-        scrollTrigger: { trigger: f, containerAnimation: tween, start: 'left 70%', end: 'center 50%', scrub: true }
-      });
     });
     return () => archive.classList.remove('is-pinned');
   });
@@ -444,30 +384,46 @@
     return () => vp.removeEventListener('scroll', onH);
   });
 
+  /* Journey — the binder closes: rings snap in, the leather page rises under them */
+  const binderTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.binder', start: 'top 80%', end: 'top 25%', scrub: 0.7 } });
+  binderTl.fromTo('.binder__page', { y: 40 }, { y: 0, duration: 1 }, 0)
+    .fromTo('.binder__rail', { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6 }, 0.2)
+    .fromTo('.ring', { scaleY: 0.2, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.35, stagger: 0.05 }, 0.45)
+    .fromTo('.binder__leather', { y: 90, rotationX: -8, transformPerspective: 1600, transformOrigin: '50% 0%' }, { y: 0, rotationX: 0, duration: 1 }, 0.3)
+    .fromTo('.binder__sign', { clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', duration: 0.6 }, 0.9);
+
   /* Journey — the programme line draws itself; dots light as it passes */
   gsap.fromTo('.timeline__line', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } });
   $$('.timeline__item').forEach((li) => {
     ScrollTrigger.create({ trigger: li, start: 'top 66%', onEnter: () => li.classList.add('is-lit'), onLeaveBack: () => li.classList.remove('is-lit') });
-    gsap.from($('div', li), { x: 30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 80%', once: true } });
-    gsap.from($('.timeline__date', li), { opacity: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: li, start: 'top 80%', once: true } });
+    gsap.fromTo($('div', li), { x: 30, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 62%', scrub: 0.6 } });
+    gsap.fromTo($('.timeline__date', li), { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 62%', scrub: 0.6 } });
   });
+
+  /* Skills note is laid on the desk; résumé note is written and its arrow drawn */
+
+  /* Résumé — the sheet is laid down, clipped, and its lines are written in */
+  const cvTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.cv', start: 'top 85%', end: 'center 45%', scrub: 0.7 } });
+  cvTl.fromTo('.cv__under', { rotation: 0 }, { rotation: -5, duration: 1 }, 0)
+    .fromTo('.cv__paper', { y: 70, rotation: 4 }, { y: 0, rotation: 1.2, duration: 1 }, 0)
+    .fromTo('.cv__clip', { y: -40, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: -8, duration: 0.35 }, 0.5)
+    .fromTo('.cv__head > *', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 }, 0.35)
+    .fromTo('.cv__block i', { scaleX: 0 }, { scaleX: 1, duration: 0.25, stagger: 0.04 }, 0.55);
 
   /* Certificates — tickets dealt onto the table */
-  gsap.from('.ticket', {
-    y: 70, opacity: 0, rotation: (i) => [-7, 3, 8][i % 3], duration: 1.1, stagger: 0.14, ease: 'power3.out',
-    scrollTrigger: { trigger: '.tickets', start: 'top 82%', once: true }
+  gsap.fromTo('.ticket', { y: 70, opacity: 0, rotation: (i) => [-7, 3, 8][i % 3] }, {
+    y: 0, opacity: 1, rotation: 0, ease: 'none', stagger: 0.12,
+    scrollTrigger: { trigger: '.tickets', start: 'top 92%', end: 'top 50%', scrub: 0.6 }
   });
 
-  /* Contact — the bow unties as the card arrives */
-  const bowTl = gsap.timeline({ scrollTrigger: { trigger: '.rsvp', start: 'top 80%', once: true } });
-  bowTl.from('.bow__l', { rotation: 35, transformOrigin: '95% 60%', opacity: 0, duration: 1.1, ease: 'power3.out' })
-       .from('.bow__r', { rotation: -35, transformOrigin: '5% 60%', opacity: 0, duration: 1.1, ease: 'power3.out' }, '<0.08');
+  /* Contact — the lace slides in, the note is laid down and clipped */
+  gsap.fromTo('.contact__title', { clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 70%', end: 'top 25%', scrub: 0.6 } });
+  gsap.fromTo('.rsvp', { y: 80, rotation: 6 }, { y: 0, rotation: 1.2, ease: 'none', scrollTrigger: { trigger: '.rsvp', start: 'top 95%', end: 'top 45%', scrub: 0.7 } });
+  gsap.fromTo('.rsvp__clip', { y: -40, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: -6, ease: 'none', scrollTrigger: { trigger: '.rsvp', start: 'top 90%', end: 'top 55%', scrub: 0.6 } });
   gsap.from('.field', { y: 20, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.rsvp__form', start: 'top 70%', once: true } });
 
-  /* Footer — curtains close slowly as you arrive */
-  gsap.fromTo('.footer__curtain--l', { xPercent: -100 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-  gsap.fromTo('.footer__curtain--r', { xPercent: 100 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-  gsap.from('.footer__seal', { scale: 1.5, opacity: 0, rotation: -15, duration: 0.9, ease: 'power4.out', scrollTrigger: { trigger: '.footer', start: 'top 75%', once: true } });
+  /* Footer — the closing line is written as you arrive */
+  gsap.from('.footer__bar > *', { y: 16, opacity: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: '.footer', start: 'top bottom', once: true } });
 
   /* fonts change layout → recalc once loaded */
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => ScrollTrigger.refresh());
