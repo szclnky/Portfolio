@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — IT Student Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name, Information Technology student. Projects, skills, experience and contact.">
+  <meta property="og:title" content="Your Name — IT Student Portfolio">
+  <meta property="og:description" content="Projects, skills, experience and contact.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#3A0812">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ INTRO · sealed envelope behind velvet curtains ============ -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Opening letter">
+  <div class="curtain curtain--left" aria-hidden="true"></div>
+  <div class="curtain curtain--right" aria-hidden="true"></div>
+  <div class="intro__inner">
+    <p class="caps intro__label">You've received a letter</p>
+    <div class="envelope">
+      <div class="envelope__back"></div>
+      <div class="envelope__letter">
+        <span class="caps caps--xs">A portfolio from</span>
+        <span class="script envelope__name">Your Name</span>
+        <span class="caps caps--xs caps--muted">Information Technology</span>
+      </div>
+      <div class="envelope__pocket"></div>
+      <div class="envelope__flap"></div>
+      <button class="seal-btn" type="button" aria-label="Break the seal to open the portfolio">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg>
+      </button>
+    </div>
+    <div class="intro__actions">
+      <p class="caps intro__hint">Tap the seal to open</p>
+      <button class="caps link-underline intro__skip" type="button">Skip</button>
+    </div>
+  </div>
+</div>
+
+<!-- SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seal" viewBox="0 0 120 120">
+    <path d="M60 5C77 3 92 13 101 25C113 34 117 50 113 64C117 80 106 96 93 104C82 115 64 117 50 112C34 116 18 106 12 92C2 80 2 62 8 48C5 32 18 16 32 11C41 5 50 7 60 5Z" fill="#5B0F1E"/>
+    <circle cx="60" cy="60" r="38" fill="none" stroke="#3A0812" stroke-width="2.5"/>
+    <circle cx="60" cy="60" r="33" fill="none" stroke="#7A2433" stroke-width="1"/>
+    <text x="60" y="73" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="40" fill="#E9C9C4">YN</text>
+    <ellipse cx="44" cy="34" rx="14" ry="6" fill="#fff" opacity=".12" transform="rotate(-30 44 34)"/>
+  </symbol>
+  <symbol id="seal-solid" viewBox="0 0 120 120">
+    <path d="M60 5C77 3 92 13 101 25C113 34 117 50 113 64C117 80 106 96 93 104C82 115 64 117 50 112C34 116 18 106 12 92C2 80 2 62 8 48C5 32 18 16 32 11C41 5 50 7 60 5Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="clip" viewBox="0 0 40 70">
+    <path d="M12 22V54a8 8 0 0 0 16 0V12a6 6 0 0 0-12 0v38" fill="none" stroke="#857A74" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="divider" viewBox="0 0 180 18">
+    <path d="M0 9H68M112 9H180M90 2L97 9L90 16L83 9Z M68 9C74 3 79 3 83 9M112 9C106 15 101 15 97 9" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="90" cy="9" r="1.6" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__mark script" aria-label="Back to top">Y.N.</a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a class="caps link-underline" href="#about">About</a></li>
+        <li><a class="caps link-underline" href="#skills">Skills</a></li>
+        <li><a class="caps link-underline" href="#projects">Projects</a></li>
+        <li><a class="caps link-underline" href="#journey">Journey</a></li>
+        <li><a class="caps link-underline" href="#certificates">Certificates</a></li>
+        <li><a class="caps link-underline" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav__menu caps" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="menu" id="menu" hidden>
+  <ul class="menu__links">
+    <li><a class="script" href="#about">About</a></li>
+    <li><a class="script" href="#skills">Skills</a></li>
+    <li><a class="script" href="#projects">Projects</a></li>
+    <li><a class="script" href="#journey">Journey</a></li>
+    <li><a class="script" href="#certificates">Certificates</a></li>
+    <li><a class="script" href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu__close caps link-underline" type="button">Close</button>
+</div>
+
+<!-- scroll progress thread + section index -->
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="section-index caps" aria-hidden="true"><span id="section-num">01</span> / 08</p>
+
+<main id="main">
+
+  <!-- ============ 01 · HERO ============ -->
+  <section class="hero bg-ivory grain" id="top" data-section="01">
+    <div class="giant-word script" aria-hidden="true" data-drift>Portfolio</div>
+    <div class="container hero__grid">
+      <div class="hero__title">
+        <p class="eyebrow">— Portfolio · 2026 —</p>
+        <h1 class="script hero__name">Your Name</h1>
+        <p class="caps hero__role">Information Technology Student</p>
+      </div>
+      <div class="hero__aside">
+        <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+        <p class="lede">[ A one-line tagline in your own words — what you build, and why you care about it. ]</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn--fill magnetic">View my work</a>
+          <!-- Add your résumé as assets/resume.pdf, then change href to "assets/resume.pdf" and add the download attribute. -->
+          <a href="#contact" class="btn btn--line magnetic">
+            <svg width="16" height="16" aria-hidden="true"><use href="#seal-solid"/></svg>Résumé
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="edge" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ivory)"><path d="M0 36V17L38 21L74 13L118 20L166 11L208 18L256 14L302 22L348 12L396 18L440 10L488 19L536 15L586 23L628 13L680 18L726 11L778 20L820 14L868 21L916 12L960 17L1008 9L1056 18L1102 13L1148 21L1194 14L1238 19L1288 11L1334 18L1382 13L1440 19V36Z" fill="var(--cream)"/></svg>
+
+  <!-- ============ 02 · ABOUT ============ -->
+  <section class="section bg-cream grain" id="about" data-section="02">
+    <div class="container about">
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <!-- Replace with your real photo: <img src="assets/img/me.jpg" alt="Your Name smiling, outdoors"> -->
+          <div class="portrait__placeholder caps">Your photo</div>
+        </div>
+        <svg class="portrait__lace" viewBox="0 0 360 460" aria-hidden="true" fill="none">
+          <ellipse cx="180" cy="230" rx="174" ry="224" stroke="#5B0F1E" stroke-width="3.5" stroke-dasharray="0 10" stroke-linecap="round"/>
+          <ellipse cx="180" cy="230" rx="165" ry="215" stroke="#FAF6EE" stroke-width="15" stroke-dasharray="0 15" stroke-linecap="round"/>
+          <ellipse cx="180" cy="230" rx="157" ry="207" stroke="#FAF6EE" stroke-width="5"/>
+          <ellipse cx="180" cy="230" rx="157" ry="207" stroke="#D9CCB4" stroke-width="1.5" stroke-dasharray="1 5"/>
+          <ellipse cx="180" cy="230" rx="151" ry="201" stroke="#5B0F1E" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="about__text">
+        <div class="heading" data-reveal>
+          <p class="eyebrow">— 02 · About —</p>
+          <h2 class="script title">About me</h2>
+        </div>
+        <div class="prose" data-reveal>
+          <p>[ Who you are in two sentences — where you study, what year you're in, and the kind of problems you like solving with technology. ]</p>
+          <p>[ What you want next: an internship, a first role, a field you're growing into. Keep it warm and specific. ]</p>
+        </div>
+        <dl class="facts" data-reveal>
+          <div><dt class="caps">Studying</dt><dd>[ BS Information Technology ]</dd></div>
+          <div><dt class="caps">School</dt><dd>[ University name ]</dd></div>
+          <div><dt class="caps">Graduating</dt><dd>[ Month Year ]</dd></div>
+          <div><dt class="caps">Based in</dt><dd>[ City, Country ]</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="didyouknow" data-reveal>
+        <p class="script didyouknow__title">Did you know…</p>
+        <div class="stats">
+          <!-- Put your real numbers in; they count up on scroll. -->
+          <div><span class="stat" data-count>[00]</span><span class="caps caps--muted">Projects built</span></div>
+          <div><span class="stat" data-count>[00]</span><span class="caps caps--muted">Certifications</span></div>
+          <div><span class="stat" data-count>[00]</span><span class="caps caps--muted">Hackathons joined</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="edge edge--lace" aria-hidden="true" style="background:var(--wine)"><defs><pattern id="laceA" width="30" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H30V9A15 15 0 0 1 0 9Z" fill="#EFE5D3"/><circle cx="15" cy="10" r="3.4" fill="#5B0F1E"/><circle cx="6" cy="5" r="1.5" fill="#5B0F1E"/><circle cx="24" cy="5" r="1.5" fill="#5B0F1E"/><circle cx="0" cy="20" r="1.6" fill="#EFE5D3"/><circle cx="30" cy="20" r="1.6" fill="#EFE5D3"/></pattern></defs><rect width="100%" height="100%" fill="url(#laceA)"/></svg>
+
+  <!-- ============ 03 · SKILLS — The Dress Code ============ -->
+  <section class="section bg-wine" id="skills" data-section="03">
+    <div class="giant-word script giant-word--light" aria-hidden="true" data-drift>Dress code</div>
+    <div class="container">
+      <div class="heading heading--split" data-reveal>
+        <div>
+          <p class="eyebrow eyebrow--light">— 03 · Skills —</p>
+          <h2 class="script title">The Dress Code</h2>
+        </div>
+        <p class="lede lede--light">The tools I reach for — each one used in a real project below.</p>
+      </div>
+      <!-- Example skills: replace with your own. -->
+      <div class="swatch-row">
+        <p class="caps swatch-row__label">Languages</p>
+        <ul class="swatches">
+          <li><span class="swatch" style="--sw:#7A1A2A"></span>HTML</li>
+          <li><span class="swatch" style="--sw:#EFE5D3"></span>CSS</li>
+          <li><span class="swatch" style="--sw:#141011"></span>JavaScript</li>
+          <li><span class="swatch" style="--sw:#B48A84"></span>Python</li>
+          <li><span class="swatch" style="--sw:#3A0812"></span>SQL</li>
+        </ul>
+      </div>
+      <div class="swatch-row">
+        <p class="caps swatch-row__label">Frameworks</p>
+        <ul class="swatches">
+          <li><span class="swatch" style="--sw:#141011"></span>React</li>
+          <li><span class="swatch" style="--sw:#B48A84"></span>Bootstrap</li>
+          <li><span class="swatch" style="--sw:#3A0812"></span>Laravel</li>
+        </ul>
+      </div>
+      <div class="swatch-row">
+        <p class="caps swatch-row__label">Tools</p>
+        <ul class="swatches">
+          <li><span class="swatch" style="--sw:#3A0812"></span>Git</li>
+          <li><span class="swatch" style="--sw:#D9CCB4"></span>Figma</li>
+          <li><span class="swatch" style="--sw:#7A1A2A"></span>VS Code</li>
+          <li><span class="swatch" style="--sw:#EFE5D3"></span>MySQL</li>
+        </ul>
+      </div>
+      <div class="swatch-row">
+        <p class="caps swatch-row__label">Systems</p>
+        <ul class="swatches">
+          <li><span class="swatch" style="--sw:#EFE5D3"></span>Linux</li>
+          <li><span class="swatch" style="--sw:#141011"></span>Networking</li>
+          <li><span class="swatch" style="--sw:#B48A84"></span>Troubleshooting</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <svg class="edge" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background:var(--wine)"><path d="M0 36V20L44 14L90 22L132 12L184 19L226 13L272 21L320 10L364 18L414 14L458 22L506 12L552 19L600 15L646 23L694 12L738 17L790 10L834 19L882 14L928 22L974 13L1022 18L1068 11L1116 20L1160 14L1210 21L1254 12L1300 18L1348 13L1394 20L1440 15V36Z" fill="var(--ivory)"/></svg>
+
+  <!-- ============ 04 · PROJECTS — The Archive ============ -->
+  <section class="archive bg-ivory grain" id="projects" data-section="04">
+    <div class="container archive__head">
+      <div class="heading" data-reveal>
+        <p class="eyebrow">— 04 · Projects —</p>
+        <h2 class="script title">The Archive</h2>
+      </div>
+      <div class="archive__controls">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter caps is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter caps" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter caps" type="button" data-filter="systems" aria-pressed="false">Systems</button>
+          <button class="filter caps" type="button" data-filter="networking" aria-pressed="false">Networking</button>
+        </div>
+        <p class="caps caps--muted archive__count"><span id="proj-count">01 / 04</span> · scroll →</p>
+      </div>
+    </div>
+
+    <div class="archive__viewport">
+      <ol class="archive__track">
+        <li class="folder" data-cat="web" style="--tab:0px;--tilt:-1.5deg">
+          <span class="folder__tab caps">Archive (01)</span>
+          <figure class="polaroid">
+            <div class="polaroid__img caps">Screenshot</div>
+            <svg class="polaroid__clip" aria-hidden="true"><use href="#clip"/></svg>
+          </figure>
+          <h3 class="script folder__title">Project title</h3>
+          <p class="folder__desc">[ One sentence: what it does and who it's for. ]</p>
+          <ul class="tags"><li>[stack]</li><li>[stack]</li></ul>
+          <button class="caps link-underline folder__open" type="button" data-project="0">Open case study →</button>
+        </li>
+        <li class="folder" data-cat="systems" style="--tab:90px;--tilt:1.2deg">
+          <span class="folder__tab caps">Archive (02)</span>
+          <figure class="polaroid">
+            <div class="polaroid__img caps">Screenshot</div>
+            <svg class="polaroid__clip" aria-hidden="true"><use href="#clip"/></svg>
+          </figure>
+          <h3 class="script folder__title">Project title</h3>
+          <p class="folder__desc">[ One sentence: what it does and who it's for. ]</p>
+          <ul class="tags"><li>[stack]</li><li>[stack]</li></ul>
+          <button class="caps link-underline folder__open" type="button" data-project="1">Open case study →</button>
+        </li>
+        <li class="folder" data-cat="networking" style="--tab:180px;--tilt:-.8deg">
+          <span class="folder__tab caps">Archive (03)</span>
+          <figure class="polaroid">
+            <div class="polaroid__img caps">Screenshot</div>
+            <svg class="polaroid__clip" aria-hidden="true"><use href="#clip"/></svg>
+          </figure>
+          <h3 class="script folder__title">Project title</h3>
+          <p class="folder__desc">[ One sentence: what it does and who it's for. ]</p>
+          <ul class="tags"><li>[stack]</li><li>[stack]</li></ul>
+          <button class="caps link-underline folder__open" type="button" data-project="2">Open case study →</button>
+        </li>
+        <li class="folder" data-cat="web" style="--tab:40px;--tilt:1.8deg">
+          <span class="folder__tab caps">Archive (04)</span>
+          <figure class="polaroid">
+            <div class="polaroid__img caps">Screenshot</div>
+            <svg class="polaroid__clip" aria-hidden="true"><use href="#clip"/></svg>
+          </figure>
+          <h3 class="script folder__title">Project title</h3>
+          <p class="folder__desc">[ One sentence: what it does and who it's for. ]</p>
+          <ul class="tags"><li>[stack]</li><li>[stack]</li></ul>
+          <button class="caps link-underline folder__open" type="button" data-project="3">Open case study →</button>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <svg class="edge edge--lace" aria-hidden="true" style="background:var(--burgundy)"><defs><pattern id="laceB" width="30" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H30V9A15 15 0 0 1 0 9Z" fill="#FAF6EE"/><circle cx="15" cy="10" r="3.4" fill="#3A0812"/><circle cx="6" cy="5" r="1.5" fill="#3A0812"/><circle cx="24" cy="5" r="1.5" fill="#3A0812"/><circle cx="0" cy="20" r="1.6" fill="#FAF6EE"/><circle cx="30" cy="20" r="1.6" fill="#FAF6EE"/></pattern></defs><rect width="100%" height="100%" fill="url(#laceB)"/></svg>
+
+  <!-- ============ 05 · JOURNEY — The Programme ============ -->
+  <section class="section bg-burgundy" id="journey" data-section="05">
+    <div class="container journey">
+      <div class="heading" data-reveal>
+        <p class="eyebrow eyebrow--light">— 05 · Journey —</p>
+        <h2 class="script title">The Programme</h2>
+        <p class="lede lede--light">Education, internships and the moments in between.</p>
+      </div>
+      <div class="timeline">
+        <span class="timeline__line" aria-hidden="true"></span>
+        <ol>
+          <li class="timeline__item">
+            <span class="timeline__date">[Year]</span><span class="timeline__dot" aria-hidden="true"></span>
+            <div><span class="caps eyebrow--light">Education</span><h3>[ BS Information Technology — School ]</h3><p>[ Focus, honours, relevant coursework. ]</p></div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__date">[Year]</span><span class="timeline__dot" aria-hidden="true"></span>
+            <div><span class="caps eyebrow--light">Internship / OJT</span><h3>[ Role — Company ]</h3><p>[ What you did and one result. ]</p></div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__date">[Year]</span><span class="timeline__dot" aria-hidden="true"></span>
+            <div><span class="caps eyebrow--light">Organization</span><h3>[ Position — Student org ]</h3><p>[ What you led or built. ]</p></div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__date">[Year]</span><span class="timeline__dot" aria-hidden="true"></span>
+            <div><span class="caps eyebrow--light">Hackathon</span><h3>[ Event name — Placement ]</h3><p>[ The project and your part in it. ]</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <svg class="edge" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background:var(--burgundy)"><path d="M0 36V16L52 22L96 12L140 19L190 14L236 23L280 13L330 18L376 10L420 20L470 15L516 22L560 12L612 18L656 13L704 21L750 11L796 18L846 14L890 23L940 12L984 19L1030 14L1078 21L1124 10L1172 18L1216 13L1264 22L1310 14L1356 19L1400 12L1440 18V36Z" fill="var(--cream)"/></svg>
+
+  <!-- ============ 06 · CERTIFICATES — Admit One ============ -->
+  <section class="section bg-cream grain" id="certificates" data-section="06">
+    <div class="container">
+      <div class="heading heading--center" data-reveal>
+        <p class="eyebrow">— 06 · Certificates —</p>
+        <h2 class="script title">Admit One</h2>
+      </div>
+      <ul class="tickets">
+        <li class="ticket">
+          <div class="ticket__main">
+            <span class="caps caps--xs">[ Issuer ]</span>
+            <h3 class="script ticket__name">Certificate name</h3>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+          <div class="ticket__stub"><span class="ticket__year">[Year]</span><a class="caps caps--xs link-underline" href="#certificates">Verify</a></div>
+        </li>
+        <li class="ticket">
+          <div class="ticket__main">
+            <span class="caps caps--xs">[ Issuer ]</span>
+            <h3 class="script ticket__name">Certificate name</h3>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+          <div class="ticket__stub"><span class="ticket__year">[Year]</span><a class="caps caps--xs link-underline" href="#certificates">Verify</a></div>
+        </li>
+        <li class="ticket">
+          <div class="ticket__main">
+            <span class="caps caps--xs">[ Issuer ]</span>
+            <h3 class="script ticket__name">Certificate name</h3>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+          <div class="ticket__stub"><span class="ticket__year">[Year]</span><a class="caps caps--xs link-underline" href="#certificates">Verify</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <svg class="edge edge--lace edge--tall" aria-hidden="true" style="background:var(--ink)"><defs><pattern id="laceC" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H34V10A17 17 0 0 1 0 10Z" fill="#EFE5D3"/><circle cx="17" cy="11" r="4" fill="#141011"/><circle cx="7" cy="5" r="1.6" fill="#141011"/><circle cx="27" cy="5" r="1.6" fill="#141011"/><circle cx="17" cy="21" r="1.4" fill="#141011"/><circle cx="0" cy="23" r="1.8" fill="#EFE5D3"/><circle cx="34" cy="23" r="1.8" fill="#EFE5D3"/></pattern></defs><rect width="100%" height="100%" fill="url(#laceC)"/></svg>
+
+  <!-- ============ 07 · COUNTDOWN ============ -->
+  <!-- Change data-date to your graduation date (YYYY-MM-DD). -->
+  <section class="countdown bg-ink" id="countdown" data-section="07" data-date="2028-06-01" aria-label="Graduation countdown">
+    <div class="container countdown__inner" data-reveal>
+      <p class="script countdown__title">Until I graduate</p>
+      <div class="countdown__grid" aria-live="off">
+        <div><span class="countdown__num" data-unit="days">000</span><span class="caps">Days</span></div>
+        <div><span class="countdown__num" data-unit="hours">00</span><span class="caps">Hours</span></div>
+        <div><span class="countdown__num" data-unit="mins">00</span><span class="caps">Minutes</span></div>
+        <div><span class="countdown__num" data-unit="secs">00</span><span class="caps">Seconds</span></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="edge" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ink)"><path d="M0 36V19L46 13L92 21L136 12L182 18L230 11L276 20L322 14L370 22L416 12L462 18L510 13L556 21L604 10L650 19L698 14L744 22L792 12L838 17L884 11L932 20L978 15L1024 22L1072 12L1118 18L1166 13L1212 21L1258 11L1306 19L1352 14L1398 21L1440 14V36Z" fill="var(--ivory)"/></svg>
+
+  <!-- ============ 08 · CONTACT — RSVP ============ -->
+  <section class="section bg-ivory grain" id="contact" data-section="08">
+    <div class="giant-word script" aria-hidden="true" data-drift>Répondez</div>
+    <div class="container">
+      <div class="rsvp" data-reveal>
+        <svg class="bow" viewBox="0 0 120 72" aria-hidden="true">
+          <g class="bow__l"><path d="M58 31C40 4 9 5 11 25C13 43 40 41 58 33Z" fill="#5B0F1E"/><path d="M24 20C34 16 46 22 54 30" stroke="#3A0812" stroke-width="1.5" fill="none"/></g>
+          <g class="bow__r"><path d="M62 31C80 4 111 5 109 25C107 43 80 41 62 33Z" fill="#5B0F1E"/><path d="M96 20C86 16 74 22 66 30" stroke="#3A0812" stroke-width="1.5" fill="none"/></g>
+          <path d="M56 35L42 70L50 65L55 71L60 37Z" fill="#4A0C18"/><path d="M64 35L78 70L70 65L65 71L60 37Z" fill="#4A0C18"/>
+          <ellipse cx="60" cy="32" rx="8" ry="9" fill="#3A0812"/>
+        </svg>
+
+        <!-- To receive messages: create a free form at formspree.io and put its ID below. -->
+        <form class="rsvp__form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="heading heading--center">
+            <p class="eyebrow">— 08 · Contact —</p>
+            <h2 class="script title title--sm">Let's work together</h2>
+            <p class="lede">[ Open to internships, freelance work and collaborations — say what you're open to. ]</p>
+          </div>
+          <label class="field caps">Your name<input name="name" type="text" autocomplete="name" required></label>
+          <label class="field caps">Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="field caps">Message<textarea name="message" rows="3" required></textarea></label>
+          <button type="submit" class="btn btn--fill magnetic">Send your letter</button>
+          <p class="rsvp__error" role="alert" hidden>Something went wrong. Please email me directly instead.</p>
+        </form>
+
+        <div class="rsvp__thanks" hidden tabindex="-1">
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg>
+          <p class="script title title--sm">Thank you</p>
+          <p>Your letter is sealed and on its way.</p>
+          <button class="caps link-underline rsvp__again" type="button">Write another</button>
+        </div>
+
+        <ul class="socials">
+          <li><a class="caps link-underline" href="mailto:you@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>Email</a></li>
+          <li><a class="caps link-underline" href="https://github.com/szclnky" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>GitHub</a></li>
+          <li><a class="caps link-underline" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 10v7M8 7v.5M12 17v-4a3 3 0 0 1 6 0v4M12 10v7"/></svg>LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER — velvet ============ -->
+<footer class="footer velvet">
+  <div class="footer__curtain footer__curtain--l" aria-hidden="true"></div>
+  <div class="footer__curtain footer__curtain--r" aria-hidden="true"></div>
+  <div class="footer__inner">
+    <svg class="footer__seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg>
+    <p class="script footer__thanks">Thank you for visiting</p>
+    <a href="#top" class="caps link-underline">Back to top ↑</a>
+    <p class="caps caps--xs footer__copy">© 2026 Your Name · Designed &amp; built by me</p>
+  </div>
+</footer>
+
+<!-- ============ CASE STUDY MODAL ============ -->
+<dialog class="case" id="case" aria-labelledby="case-title">
+  <div class="case__paper">
+    <button class="case__close caps link-underline" type="button">Close ✕</button>
+    <p class="eyebrow" id="case-num">Archive (01)</p>
+    <h2 class="script title title--sm" id="case-title">Project title</h2>
+    <div class="case__img caps">Screenshot</div>
+    <dl class="case__body" id="case-body"></dl>
+    <div class="btn-row">
+      <a class="btn btn--fill" id="case-code" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn--line" id="case-live" href="#" target="_blank" rel="noopener">Live demo</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

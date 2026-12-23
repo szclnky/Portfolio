@@ -1,0 +1,8 @@
+# planning notes (kept local)
+PORTFOLIO_PROMPT.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.vercel
