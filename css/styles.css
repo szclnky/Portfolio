@@ -1056,3 +1056,4 @@ button { font: inherit; color: inherit; }
 .hero__ribbon { top: clamp(10px, 1.6vw, 26px); right: clamp(-92px, -5.8vw, -40px); }
 @media (max-width: 560px) { .hero__ribbon { top: 1vw; right: -8vw; } }
 @media (max-width: 560px) { .hero__ribbon { width: 12vw; right: -11vw; top: 2vw; } }
+#projects::after { display: none; }
