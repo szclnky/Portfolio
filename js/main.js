@@ -114,7 +114,6 @@
     if (lenis) lenis.stop();
     $('.seal-btn', intro).addEventListener('click', openIntro);
     $('.intro__skip', intro).addEventListener('click', endIntro);
-    $('.seal-btn', intro).focus({ preventScroll: true });
     if (hasGSAP && !reduce) {
       gsap.from('.envelope', { y: 40, opacity: 0, duration: 1.2, ease: 'power3.out', delay: 0.2 });
       gsap.from('.intro__label, .intro__actions', { opacity: 0, duration: 1, delay: 0.7, stagger: 0.15 });
@@ -182,7 +181,7 @@
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       const s = en.target;
-      if (sectionNum) sectionNum.textContent = s.dataset.section;
+      if (sectionNum) { sectionNum.textContent = s.dataset.section; sectionNum.parentElement.classList.toggle('on-dark', 'dark' in s.dataset); }
       navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + s.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
@@ -407,7 +406,7 @@
   const archive = $('.archive');
   const track = $('.archive__track');
 
-  mm.add('(min-width: 1024px) and (min-height: 700px)', () => {
+  mm.add('(min-width: 1024px) and (min-height: 760px)', () => {
     archive.classList.add('is-pinned');
     const dist = () => Math.max(0, track.scrollWidth - innerWidth);
     const tween = gsap.to(track, {
@@ -431,8 +430,8 @@
     return () => archive.classList.remove('is-pinned');
   });
 
-  mm.add('(max-width: 1023.98px), (max-height: 699.98px)', () => {
-    gsap.from(folders, { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: track, start: 'top 85%', once: true } });
+  mm.add('(max-width: 1023.98px), (max-height: 759.98px)', () => {
+    gsap.fromTo(folders, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: track, start: 'top 85%', once: true } });
     const vp = $('.archive__viewport');
     const onH = () => {
       const kids = visibleFolders();
