@@ -71,7 +71,7 @@
   function heroIn() {
     if (!hasGSAP || reduce) return;
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero__kicker', { y: 14, opacity: 0, duration: 0.9 }, 0.1)
+    tl
       .fromTo('.hero__word', { clipPath: 'inset(100% -5% -5% -5%)', yPercent: 18 }, { clipPath: 'inset(-5% -5% -5% -5%)', yPercent: 0, duration: 1.4, ease: 'power3.out' }, 0.2)
       .from('.hero__welcome', { autoAlpha: 0, x: -16, duration: 1.2, ease: 'power2.out' }, 1.0)
       .from('.hero__ribbon', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 1.2)
@@ -321,7 +321,7 @@
   /* Hero — scrolling pulls "Port" and "folio" apart and lets the page breathe */
   const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
   gsap.to('.hero__word', { yPercent: 12, letterSpacing: '0.02em', ease: 'none', scrollTrigger: heroST });
-  gsap.to('.hero__foot, .hero__kicker', { y: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: 0.6 } });
+  gsap.to('.hero__foot', { y: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: 0.6 } });
 
   /* About — the sheets fan out, the clip drops on, the notes are written and the arrows drawn */
   const snapTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.snap', start: 'top 85%', end: 'center 50%', scrub: 0.7 } });
