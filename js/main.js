@@ -95,56 +95,69 @@
     window.scrollTo(0, 0);
 
     const scene = $('.intro__scene', intro);
-    const screen = $('.intro__screen', intro);
     const desk = $('.desk', intro);
     const cursor = $('.desk__cursor', intro);
     const label = $('.desk__label', intro);
     const vw = innerWidth, vh = innerHeight;
-    const W = 852, H = 942;
-    const scr = { x: 120, y: 112, w: 636, h: 466 };
-    const k = 2.178; // desktop is laid out at 292 x 214, scaled into the glass
-    const fit = (len, size, s, f) => (size * s <= len ? (len - size * s) / 2 : Math.min(0, Math.max(len - size * s, len / 2 - f * s)));
-    const place = (s, fx, fy) => ({ scale: s, x: fit(vw, W, s, fx), y: fit(vh, H, s, fy) });
-    const s0 = Math.min(vw * 0.82 / W, vh * 0.76 / H);
-    const f0 = [W / 2, H / 2];
+    const W = 1900, H = 1724;
+    const scr = { x: 272, y: 224, w: 1140, h: 828 };
+    const k = 3.904; // desktop is laid out at 292 x 212, scaled into the glass
+
+    // camera states, as transforms (the camera runs on the compositor for smoothness)
+    const cam = (s, fx, fy) => `translate3d(${(vw / 2 - fx * s).toFixed(2)}px, ${(vh / 2 - fy * s).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    const s0 = Math.min(vw * 0.82 / W, vh * 0.78 / H);
     const s1 = Math.max(vw / scr.w, vh / scr.h) * 1.02;
-    const focus = (s, fx, fy) => ({ scale: s, x: vw / 2 - fx * s, y: vh / 2 - fy * s });
-    const folderAt = [scr.x + 146 * k, scr.y + 100 * k];
+    const wide = cam(s0 * 0.94, W / 2, H / 2);
+    const near = cam(s0, W / 2, H / 2);
+    const screenShot = cam(s1, scr.x + scr.w / 2, scr.y + scr.h / 2);
+    const anims = [];
+    const move = (frames, duration, easing) => {
+      const an = scene.animate(frames, { duration, easing, fill: 'forwards' });
+      anims.push(an);
+      return an;
+    };
+    scene.style.transform = wide;
     let finished = false;
 
     const click = () => gsap.timeline()
       .to(cursor, { scale: 0.8, duration: 0.07, ease: 'power1.in' })
-      .to(cursor, { scale: 1, duration: 0.1, ease: 'power1.out' });
+      .to(cursor, { scale: 1, duration: 0.12, ease: 'power1.out' });
 
-    gsap.set(scene, place(s0 * 1.02, f0[0], f0[1]));
-    gsap.set(cursor, { x: 214, y: 168 });
+    gsap.set(cursor, { x: 214, y: 166, force3D: true });
 
     const tl = gsap.timeline({ onComplete: finish, paused: true });
-    tl.to(scene, { autoAlpha: 1, duration: 0.9, ease: 'power2.out' }, 0)
-      .to(scene, { ...place(s0 * 1.1, f0[0], f0[1]), duration: 1.8, ease: 'power1.inOut' }, 0)
+    tl.add(() => move([{ transform: wide }, { transform: near }], 1700, 'cubic-bezier(.25,.1,.25,1)'), 0)
+      .to(scene, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0)
       // the CRT flickers on and the cursor appears
-      .to(desk, { keyframes: { opacity: [0, 0.6, 0.2, 0.9, 1] }, duration: 0.5, ease: 'none' }, 0.9)
-      .to(cursor, { autoAlpha: 1, duration: 0.2 }, 1.4)
-      .to(scene, { ...focus(s1, scr.x + scr.w / 2, scr.y + scr.h / 2), duration: 1.7, ease: 'power3.inOut' }, 1.6)
-      .to(desk, { filter: 'sepia(0) brightness(1) contrast(1)', duration: 1.2, ease: 'power2.inOut' }, 2.0)
-      .to('.intro__crt', { opacity: 0, duration: 1, ease: 'power2.inOut' }, 2.2)
-      .to(cursor, { keyframes: { x: [214, 190, 164, 147], y: [168, 146, 124, 106] }, duration: 1.2, ease: 'power2.inOut' }, 3.2)
-      .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 4.3)
-      .add(click(), 4.6)
-      .to('.desk__sel', { opacity: 1, duration: 0.1 }, 4.6)
-      .add(() => label.classList.add('is-sel'), 4.6)
+      .to(desk, { keyframes: { opacity: [0, 0.6, 0.2, 0.9, 1] }, duration: 0.5, ease: 'none' }, 0.95)
+      .to(cursor, { opacity: 1, duration: 0.2 }, 1.45)
+      .add(() => move([{ transform: near }, { transform: screenShot }], 1800, 'cubic-bezier(.65,0,.35,1)'), 1.7)
+      .to('.intro__crt', { opacity: 0, duration: 1.2, ease: 'power1.inOut' }, 2.4)
+      .to(cursor, { keyframes: { x: [214, 192, 166, 147], y: [166, 140, 118, 102] }, duration: 1.3, ease: 'power2.inOut' }, 3.4)
+      .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 4.55)
       .add(click(), 4.85)
-      .to('#fFront', { scaleY: 0.7, skewX: -4, svgOrigin: '120 174', duration: 0.45, ease: 'power2.out' }, 5.05)
-      .to('#fSheet', { y: -30, duration: 0.5, ease: 'power2.out' }, 5.1)
-      .to(cursor, { autoAlpha: 0, duration: 0.3 }, 5.3)
-      .to(scene, { ...focus(s1 * 3.4, folderAt[0], folderAt[1]), duration: 1.1, ease: 'power3.in' }, 5.55)
-      .add(() => heroIn(), 5.9)
-      .to(intro, { autoAlpha: 0, duration: 0.8, ease: 'power2.inOut' }, 5.95);
+      .to('.desk__sel', { opacity: 1, duration: 0.12 }, 4.85)
+      .add(() => label.classList.add('is-sel'), 4.85)
+      .add(click(), 5.12)
+      .to('#fFront', { scaleY: 0.7, skewX: -4, svgOrigin: '120 174', duration: 0.5, ease: 'power2.out' }, 5.32)
+      .to('#fSheet', { y: -30, duration: 0.6, ease: 'power2.out' }, 5.38)
+      .to(cursor, { opacity: 0, duration: 0.3 }, 5.6)
+      // soft hand-off: the whole intro drifts forward and dissolves into the hero
+      .add(() => {
+        const an = intro.animate(
+          [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }],
+          { duration: 1100, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
+        );
+        anims.push(an);
+      }, 5.85)
+      .add(() => heroIn(), 6.25)
+      .to({}, { duration: 1.15 }, 5.85);
 
     function finish() {
       if (finished) return;
       finished = true;
       tl.kill();
+      anims.forEach((an) => an.cancel());
       intro.remove();
       root.classList.remove('intro-lock');
       if (lenis) lenis.start();
@@ -155,13 +168,16 @@
       if (finished) return;
       tl.pause();
       heroIn();
-      gsap.to(intro, { autoAlpha: 0, duration: 0.5, ease: 'power2.out', onComplete: finish });
+      const an = intro.animate([{ opacity: getComputedStyle(intro).opacity }, { opacity: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
+      an.onfinish = finish;
     }
     const photo = $('.intro__photo', intro);
     let started = false;
     const start = () => { if (!started && !finished) { started = true; tl.play(); } };
-    if (photo.complete) start();
-    else { photo.addEventListener('load', start, { once: true }); photo.addEventListener('error', start, { once: true }); setTimeout(start, 3000); }
+    const ready = () => (photo.decode ? photo.decode().catch(() => {}) : Promise.resolve()).then(start);
+    if (photo.complete) ready();
+    else { photo.addEventListener('load', ready, { once: true }); photo.addEventListener('error', start, { once: true }); }
+    setTimeout(start, 3000);
     $('.intro__skip', intro).addEventListener('click', skip);
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
   }

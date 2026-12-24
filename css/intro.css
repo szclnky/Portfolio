@@ -11,22 +11,20 @@
 @media (prefers-reduced-motion: reduce) { .js .intro { display: none; } }
 .intro-lock, .intro-lock body { overflow: hidden; }
 
-.intro__scene { position: absolute; left: 0; top: 0; width: 852px; height: 942px; transform-origin: 0 0; opacity: 0; }
-.intro__photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: sepia(.32) saturate(.75) contrast(1.03);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); mask-composite: intersect; }
+.intro__scene { position: absolute; left: 0; top: 0; width: 1900px; height: 1724px; transform-origin: 0 0; opacity: 0; backface-visibility: hidden; }
+.intro__photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro__shadow { position: absolute; left: 4%; right: 2%; bottom: -3%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 16, 17, .22), rgba(20, 16, 17, 0)); }
 
 /* the computer screen: a tiny desktop */
 .intro__screen {
-  position: absolute; left: 120px; top: 112px; width: 636px; height: 466px;
-  border-radius: 18px; overflow: hidden; background: #DCD5C2;
-  box-shadow: inset 0 0 34px rgba(20, 16, 17, .38);
+  position: absolute; left: 272px; top: 224px; width: 1140px; height: 828px;
+  border-radius: 34px; overflow: hidden; background: #DCD5C2;
+  box-shadow: inset 0 0 60px rgba(20, 16, 17, .34);
 }
 .desk {
-  position: absolute; left: 0; top: 0; width: 292px; height: 214px; transform-origin: 0 0; transform: scale(2.178); opacity: 0;
+  position: absolute; left: 0; top: 0; width: 292px; height: 212px; transform-origin: 0 0; transform: scale(3.904); opacity: 0;
   background-color: #E6DFD6;
   background-image: radial-gradient(90% 80% at 50% 45%, #EDE7DE 0%, #E2DAD0 100%);
-  filter: sepia(.35) brightness(.86) contrast(.92);
 }
 .desk__bar {
   position: absolute; left: 0; right: 0; top: 0; height: 11px; padding: 0 8px;
@@ -37,7 +35,7 @@
 .desk__bar > span:first-child { font: 600 5px/1 var(--f-serif); letter-spacing: .3em; }
 .desk__menu { color: var(--muted); }
 .desk__time { margin-left: auto; }
-.desk__folder { position: absolute; left: 114px; top: 76px; width: 64px; display: flex; flex-direction: column; align-items: center; }
+.desk__folder { position: absolute; left: 114px; top: 74px; width: 64px; display: flex; flex-direction: column; align-items: center; }
 .desk__sel { position: absolute; left: -6px; top: -5px; width: 76px; height: 56px; border-radius: 6px; background: rgba(20, 16, 17, .1); opacity: 0; }
 .desk__icon { position: relative; width: 64px; height: 48px; overflow: visible; filter: drop-shadow(0 2px 2.5px rgba(20, 16, 17, .28)); }
 .fsheet__t { font-family: var(--f-script); font-size: 30px; fill: var(--ink); }
@@ -46,7 +44,7 @@
   font: 400 5px/1.2 var(--f-serif); letter-spacing: .02em; color: var(--ink); white-space: nowrap;
 }
 .desk__label.is-sel { background: var(--ink); color: var(--ivory); }
-.desk__cursor { position: absolute; left: 0; top: 0; width: 11px; height: 17px; opacity: 0; transform-origin: 1px 1px; filter: drop-shadow(.4px .8px .4px rgba(0, 0, 0, .3)); }
+.desk__cursor { position: absolute; left: 0; top: 0; width: 11px; height: 17px; opacity: 0; will-change: transform; transform-origin: 1px 1px; filter: drop-shadow(.4px .8px .4px rgba(0, 0, 0, .3)); }
 
 .intro__skip {
   position: absolute; top: clamp(16px, 2.4vw, 28px); right: clamp(16px, 2.4vw, 32px); z-index: 2;
@@ -60,7 +58,7 @@
 .intro__crt {
   position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 3;
   background:
-    repeating-linear-gradient(0deg, rgba(20, 16, 17, .06) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(20, 16, 17, .05) 0 2px, transparent 2px 7px),
     linear-gradient(160deg, rgba(255, 255, 255, .16) 0%, transparent 32%),
     radial-gradient(120% 100% at 50% 40%, transparent 50%, rgba(20, 16, 17, .4) 100%);
 }
