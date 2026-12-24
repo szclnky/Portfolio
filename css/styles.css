@@ -1153,3 +1153,7 @@ button { font: inherit; color: inherit; }
   .hero__welcome { font-size: 2.6vw; letter-spacing: .34em; left: 9%; }
   .hero__ribbon { left: auto; right: -4vw; top: 0; width: 12vw; }
 }
+/* centred signature, bow a touch further right */
+.hero__word { padding: .08em .265em .24em .2em; }   /* optical centre: the P's swash reaches further left than the o's tail */
+.hero__ribbon { right: clamp(-108px, -6.6vw, -46px); }
+@media (max-width: 560px) { .hero__ribbon { right: -12vw; } }
