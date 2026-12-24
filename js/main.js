@@ -554,104 +554,28 @@
   gsap.to('.hero__word', { yPercent: 12, ease: 'none', scrollTrigger: heroST });
   gsap.to('.hero__foot', { y: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: 0.6 } });
 
-  /* About — the sheets fan out, the clip drops on, the notes are written and the arrows drawn */
-  const snapTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.snap', start: 'top 85%', end: 'center 50%', scrub: 0.7 } });
-  snapTl.fromTo('.snap__sheet--back', { rotation: 0, xPercent: 0 }, { rotation: -7, xPercent: -4, duration: 1 }, 0)
-    .fromTo('.snap__sheet--mid', { rotation: 0, xPercent: 0 }, { rotation: 4.5, xPercent: 3, duration: 1 }, 0)
-    .fromTo('.snap__photo', { y: 40, rotation: 2 }, { y: 0, rotation: -1, duration: 1 }, 0)
-    .fromTo('.snap__clip', { y: -60, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: -12, duration: 0.5 }, 0.45);
-  $$('.snap__label').forEach((g, i) => {
-    snapTl.fromTo($('text', g), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 0.7 + i * 0.22)
-      .fromTo($('path', g), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4 }, 0.8 + i * 0.22)
-      .fromTo($('use', g), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.15 + i * 0.22);
-  });
-
-  /* Skills — scroll-driven: each row's rule draws, then swatches are laid down one by one */
-  $$('.swatch-row').forEach((row) => {
-    const items = $$('.swatches li', row);
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 52%', scrub: 0.6 }
+  /* One quiet language for every section: content settles in once — a short rise and fade, staggered within a group */
+  const settle = (targets, trigger, stagger = 0.08) => {
+    const els = typeof targets === 'string' ? $$(targets) : targets;
+    if (!els.length) return;
+    gsap.fromTo(els, { y: 24, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.9, stagger, ease: 'power3.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: trigger || els[0], start: 'top 85%', once: true }
     });
-    tl.fromTo($('.swatch-row__rule', row), { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 0)
-      .fromTo($('.swatch-row__label', row), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, 0)
-      .fromTo(items, { y: 46, opacity: 0, rotation: (i) => (i % 2 ? 10 : -10) },
-        { y: 0, opacity: 1, rotation: 0, duration: 0.5, stagger: 0.09 }, 0.1);
-  });
+  };
+  settle('.snap', '.snap');
+  $$('.swatch-row').forEach((row) => settle([$('.swatch-row__label', row), ...$$('.swatches li', row)], row, 0.05));
+  settle('.folder', '.archive__track', 0.1);
+  settle('.binder__leather', '.binder__leather');
+  settle('.ticket', '.tickets', 0.1);
+  settle('.cv', '.cv');
+  settle('.rsvp', '.rsvp');
 
-  /* Projects — pinned horizontal archive on large screens */
-  const mm = gsap.matchMedia();
-  const archive = $('.archive');
-  const track = $('.archive__track');
-
-  mm.add('(min-width: 1024px) and (min-height: 760px)', () => {
-    archive.classList.add('is-pinned');
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tween = gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: archive, start: 'center center', end: () => '+=' + dist(),
-        pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (self) => {
-          const n = visibleFolders().length;
-          setCount(Math.min(n, Math.round(self.progress * (n - 1)) + 1));
-        }
-      }
-    });
-    return () => archive.classList.remove('is-pinned');
-  });
-
-  mm.add('(max-width: 1023.98px), (max-height: 759.98px)', () => {
-    gsap.fromTo(folders, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: track, start: 'top 85%', once: true } });
-    const vp = $('.archive__viewport');
-    const onH = () => {
-      const kids = visibleFolders();
-      const mid = vp.scrollLeft + vp.clientWidth / 2;
-      let best = 0, bestD = Infinity;
-      kids.forEach((k, i) => { const c = k.offsetLeft + k.offsetWidth / 2; const dd = Math.abs(c - mid); if (dd < bestD) { bestD = dd; best = i; } });
-      setCount(best + 1);
-    };
-    vp.addEventListener('scroll', onH, { passive: true });
-    return () => vp.removeEventListener('scroll', onH);
-  });
-
-  /* Journey — the binder closes: rings snap in, the leather page rises under them */
-  const binderTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.binder', start: 'top 80%', end: 'top 25%', scrub: 0.7 } });
-  binderTl.fromTo('.binder__page', { y: 40 }, { y: 0, duration: 1 }, 0)
-    .fromTo('.binder__rail', { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6 }, 0.2)
-    .fromTo('.ring', { scaleY: 0.2, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.35, stagger: 0.05 }, 0.45)
-    .fromTo('.binder__leather', { y: 90, rotationX: -8, transformPerspective: 1600, transformOrigin: '50% 0%' }, { y: 0, rotationX: 0, duration: 1 }, 0.3)
-    .fromTo('.binder__sign', { clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', duration: 0.6 }, 0.9);
-
-  /* Journey — the programme line draws itself; dots light as it passes */
+  /* Journey — the line draws as you read; each dot lights as it is reached */
   gsap.fromTo('.timeline__line', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } });
   $$('.timeline__item').forEach((li) => {
     ScrollTrigger.create({ trigger: li, start: 'top 66%', onEnter: () => li.classList.add('is-lit'), onLeaveBack: () => li.classList.remove('is-lit') });
-    gsap.fromTo($('div', li), { x: 30, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 62%', scrub: 0.6 } });
-    gsap.fromTo($('.timeline__date', li), { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 62%', scrub: 0.6 } });
   });
-
-  /* Skills note is laid on the desk; résumé note is written and its arrow drawn */
-
-  /* Résumé — the sheet is laid down, clipped, and its lines are written in */
-  const cvTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.cv', start: 'top 85%', end: 'center 45%', scrub: 0.7 } });
-  cvTl.fromTo('.cv__under', { rotation: 0 }, { rotation: -5, duration: 1 }, 0)
-    .fromTo('.cv__paper', { y: 70, rotation: 4 }, { y: 0, rotation: 1.2, duration: 1 }, 0)
-    .fromTo('.cv__clip', { y: -40, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: -8, duration: 0.35 }, 0.5)
-    .fromTo('.cv__head > *', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 }, 0.35)
-    .fromTo('.cv__block i', { scaleX: 0 }, { scaleX: 1, duration: 0.25, stagger: 0.04 }, 0.55);
-
-  /* Certificates — tickets dealt onto the table */
-  gsap.fromTo('.ticket', { y: 70, opacity: 0, rotation: (i) => [-7, 3, 8][i % 3] }, {
-    y: 0, opacity: 1, rotation: 0, ease: 'none', stagger: 0.12,
-    scrollTrigger: { trigger: '.tickets', start: 'top 92%', end: 'top 50%', scrub: 0.6 }
-  });
-
-  /* Contact — the lace slides in, the note is laid down and clipped */
-  gsap.fromTo('.contact__title', { clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 70%', end: 'top 25%', scrub: 0.6 } });
-  gsap.fromTo('.rsvp', { y: 80, rotation: 6 }, { y: 0, rotation: 1.2, ease: 'none', scrollTrigger: { trigger: '.rsvp', start: 'top 95%', end: 'top 45%', scrub: 0.7 } });
-  gsap.fromTo('.rsvp__clip', { y: -40, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: -6, ease: 'none', scrollTrigger: { trigger: '.rsvp', start: 'top 90%', end: 'top 55%', scrub: 0.6 } });
-  gsap.from('.field', { y: 20, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.rsvp__form', start: 'top 70%', once: true } });
 
   /* Footer — the closing line is written as you arrive */
   gsap.from('.footer__bar > *', { y: 16, opacity: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: '.footer', start: 'top bottom', once: true } });
