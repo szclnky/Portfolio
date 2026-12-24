@@ -1193,3 +1193,8 @@ button { font: inherit; color: inherit; }
 /* "welcome to my", a size up */
 .hero__welcome { font-size: clamp(14px, 1.25vw, 19px); }
 @media (max-width: 560px) { .hero__welcome { font-size: 3.3vw; } }
+
+/* skills: each swatch carries the logo of its language or tool */
+.swatch { display: grid; place-items: center; }
+.swatch__logo { width: 46%; height: 46%; display: block; position: relative; z-index: 1; opacity: .92; }
+.swatch__logo--wide { width: 66%; height: 66%; }
