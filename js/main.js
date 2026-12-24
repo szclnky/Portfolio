@@ -183,7 +183,6 @@
       return el;
     };
     const backL = layer('portal__back', part((n) => n.tagName.toLowerCase() === 'path'));
-    const sheetL = layer('portal__sheet', part((n) => n.id === 'fSheet'));
     const flapL = layer('portal__flap', part((n) => n.id === 'fFront'));
     const shade = d.createElement('div');                      // the flap darkens as it tips away from the light
     shade.className = 'portal__shade';
@@ -195,7 +194,7 @@
 
     const clamp = (x) => Math.min(1, Math.max(0, x));
     const span = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
-    const worldF = [], flapF = [], shadeF = [], sheetF = [];
+    const worldF = [], flapF = [], shadeF = [];
     const N = 90;
     for (let i = 0; i <= N; i++) {
       const t = i / N;
@@ -208,13 +207,9 @@
       const fa = ease.inOut(span(t, 0, 0.5));
       flapF.push({ transform: `translate3d(0, 0, ${(3 * u).toFixed(2)}px) rotateX(${(-82 * fa).toFixed(3)}deg)`, opacity: (1 - ease.sine(span(t, 0.4, 0.6))).toFixed(4) });
       shadeF.push({ opacity: (0.55 * fa).toFixed(4) });
-      // the sheet slides up and out of the way, opening the dark inside of the folder
-      const sa = ease.inOut(span(t, 0.06, 0.55));
-      sheetF.push({ transform: `translate3d(0, ${(-112 * u * sa).toFixed(2)}px, ${(1.5 * u).toFixed(2)}px)`, opacity: (1 - ease.sine(span(t, 0.38, 0.58))).toFixed(4) });
     }
     world.style.transform = worldF[0].transform;
     flapL.style.transform = flapF[0].transform;
-    sheetL.style.transform = sheetF[0].transform;
 
     // ---------- the cursor: straight to the tap point, its tip exactly on it ----------
     const TIP = 0.29;                                          // the arrow's tip inside its own box, in desktop px
@@ -259,7 +254,6 @@
       play(world, worldF, fly);
       play(flapL, flapF, fly);
       play(shade, shadeF, fly);
-      play(sheetL, sheetF, fly);
       // the dark inside of the folder fills the view, and the hero (the same black) carries on from it
       later(heroIn, DIVE + 900);
       play(intro, fade(1, 0), { delay: DIVE + 950, duration: 450, easing: 'cubic-bezier(.4,0,.2,1)' });
