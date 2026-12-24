@@ -95,56 +95,58 @@
     window.scrollTo(0, 0);
 
     const scene = $('.intro__scene', intro);
+    const screen = $('.intro__screen', intro);
     const desk = $('.desk', intro);
     const cursor = $('.desk__cursor', intro);
     const label = $('.desk__label', intro);
     const vw = innerWidth, vh = innerHeight;
-    const place = (s, fx, fy) => ({ scale: s, x: vw / 2 - fx * s, y: vh / 2 - fy * s });
-    const s0 = Math.min(Math.max(vw / 1600, vh / 1000), vw / 900);
-    const scr = { x: 945, y: 290, w: 270, h: 210 };
-    const s1 = Math.max(vw / scr.w, vh / scr.h);
+    const W = 1800, H = 1240;
+    const scr = { x: 588, y: 472, w: 292, h: 258 };
+    const place = (s, fx, fy) => ({
+      scale: s,
+      x: Math.min(0, Math.max(vw - W * s, vw / 2 - fx * s)),
+      y: Math.min(0, Math.max(vh - H * s, vh / 2 - fy * s))
+    });
+    const s0 = Math.max(vw / W, vh / H);
+    const f0 = vw / vh < 1 ? [1060, 660] : [900, 640];
+    const s1 = Math.max(vw / scr.w, vh / scr.h) * 1.02;
+    const zoomTo = { scale: s1, x: vw / 2 - (scr.x + scr.w / 2) * s1, y: vh / 2 - (scr.y + scr.h / 2) * s1 };
     let finished = false;
-
-    const typing = gsap.timeline({ repeat: -1 })
-      .to('#iHandL .ih', { y: -7, duration: 0.1, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
-      .to('#iHandR .ih', { y: -7, duration: 0.1, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.14)
-      .to('#iHandL .ih', { y: -5, duration: 0.09, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.3)
-      .to({}, { duration: 0.12 });
 
     const click = () => gsap.timeline()
       .to(cursor, { scale: 0.8, duration: 0.07, ease: 'power1.in' })
       .to(cursor, { scale: 1, duration: 0.1, ease: 'power1.out' });
 
-    gsap.set(scene, place(s0 * 0.95, 820, 600));
-    gsap.set(cursor, { x: 200, y: 150 });
+    gsap.set(scene, place(s0 * 1.06, f0[0], f0[1]));
+    gsap.set(cursor, { x: 214, y: 192 });
 
     const tl = gsap.timeline({ onComplete: finish });
-    tl.to(scene, { autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0)
-      .to(scene, { ...place(s0, 820, 600), duration: 2.4, ease: 'power1.out' }, 0)
-      .add(() => typing.pause(), 1.9)
-      .to('#iHandR .ih, #iHandL .ih', { y: 0, duration: 0.15 }, 1.9)
-      .to('#iArmR', { attr: { x2: 1160, y2: 774 }, duration: 0.7, ease: 'power2.inOut' }, 2.0)
-      .to('#iHandR', { x: 1180, y: 774, duration: 0.7, ease: 'power2.inOut' }, 2.0)
-      .to('#iMouse', { scaleY: 0.92, transformOrigin: '50% 100%', duration: 0.08, yoyo: true, repeat: 1 }, 2.8)
-      .to(cursor, { autoAlpha: 1, duration: 0.2 }, 2.8)
-      .to(scene, { ...place(s1, scr.x + scr.w / 2, scr.y + scr.h / 2), duration: 1.7, ease: 'power3.inOut' }, 3.0)
-      .to(cursor, { keyframes: { x: [200, 182, 160, 140], y: [150, 128, 108, 98] }, duration: 1.2, ease: 'power2.inOut' }, 4.5)
-      .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 5.6)
-      .add(click(), 5.9)
-      .to('.desk__sel', { opacity: 1, duration: 0.1 }, 5.9)
-      .add(() => label.classList.add('is-sel'), 5.9)
-      .add(click(), 6.15)
-      .to('#fFront', { scaleY: 0.7, skewX: -4, svgOrigin: '120 174', duration: 0.45, ease: 'power2.out' }, 6.35)
-      .to('#fSheet', { y: -30, duration: 0.5, ease: 'power2.out' }, 6.4)
-      .to(cursor, { autoAlpha: 0, duration: 0.3 }, 6.6)
-      .to(desk, { scale: 3.4, duration: 1.1, ease: 'power3.in' }, 6.85)
-      .add(() => heroIn(), 7.2)
-      .to(intro, { autoAlpha: 0, duration: 0.8, ease: 'power2.inOut' }, 7.25);
+    tl.to(scene, { autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0)
+      .to(scene, { ...place(s0 * 1.12, f0[0], f0[1]), duration: 2.6, ease: 'power1.inOut' }, 0)
+      // she clicks: a soft tap ring by her hand, the screen flickers on
+      .fromTo('.intro__tap', { scale: 0.4, opacity: 0.9 }, { scale: 1.8, opacity: 0, duration: 0.7, ease: 'power2.out' }, 1.9)
+      .to(screen, { keyframes: { opacity: [0, 0.6, 0.2, 0.9, 1] }, duration: 0.5, ease: 'none' }, 2.05)
+      .to(cursor, { autoAlpha: 1, duration: 0.2 }, 2.5)
+      .to(scene, { ...zoomTo, duration: 1.8, ease: 'power3.inOut' }, 2.7)
+      .to(desk, { filter: 'sepia(0) brightness(1) contrast(1)', duration: 1.2, ease: 'power2.inOut' }, 3.2)
+      .to('.intro__crt', { opacity: 0, duration: 1, ease: 'power2.inOut' }, 3.4)
+      .to(cursor, { keyframes: { x: [214, 190, 164, 147], y: [192, 164, 138, 124] }, duration: 1.2, ease: 'power2.inOut' }, 4.4)
+      .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 5.5)
+      .add(click(), 5.8)
+      .to('.desk__sel', { opacity: 1, duration: 0.1 }, 5.8)
+      .add(() => label.classList.add('is-sel'), 5.8)
+      .add(click(), 6.05)
+      .to('#fFront', { scaleY: 0.7, skewX: -4, svgOrigin: '120 174', duration: 0.45, ease: 'power2.out' }, 6.25)
+      .to('#fSheet', { y: -30, duration: 0.5, ease: 'power2.out' }, 6.3)
+      .to(cursor, { autoAlpha: 0, duration: 0.3 }, 6.5)
+      .to(desk, { scale: 3.4, duration: 1.1, ease: 'power3.in' }, 6.75)
+      .add(() => heroIn(), 7.1)
+      .to(intro, { autoAlpha: 0, duration: 0.8, ease: 'power2.inOut' }, 7.15);
 
     function finish() {
       if (finished) return;
       finished = true;
-      typing.kill(); tl.kill();
+      tl.kill();
       intro.remove();
       root.classList.remove('intro-lock');
       if (lenis) lenis.start();
