@@ -1158,10 +1158,6 @@ button { font: inherit; color: inherit; }
 .hero__ribbon { right: clamp(-108px, -6.6vw, -46px); }
 @media (max-width: 560px) { .hero__ribbon { right: -12vw; } }
 
-/* black satin cloth behind the first and last sections */
-.hero, .footer { background: #141011 url(../assets/img/cloth.webp) center / cover no-repeat; }
-@media (max-width: 560px) { .hero { background-image: url(../assets/img/cloth-tall.webp); } }
-
 /* the hero, centred in its section: label, signature and buttons as one centred column */
 .hero { padding: clamp(60px, 6.5vw, 96px) 0; }
 .hero__title { margin-top: 0; }
