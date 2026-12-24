@@ -208,6 +208,7 @@
       play(scene, fade(0, 1), { duration: 450, easing: 'cubic-bezier(.22,.61,.36,1)' });
       play(desk, fade(0, 1), { delay: 1000, duration: 550, easing: 'ease-out' });
       play(vignette, fade(1, 0), { delay: 950, duration: 1100, easing: 'ease-in-out' });
+      play($('.intro__glass', intro), fade(1, 0), { delay: 1150, duration: 900, easing: 'ease-in-out' });
       // the pointer travels straight to the folder and settles, then one clear click
       play(cursor, fade(0, 1), { delay: 1650, duration: 200, easing: 'ease-out' });
       play(cursor, curFrames, { delay: 1650, duration: 760, easing: 'cubic-bezier(.25,.8,.25,1)' });
@@ -252,6 +253,9 @@
     else { photo.addEventListener('load', ready, { once: true }); photo.addEventListener('error', go, { once: true }); }
     setTimeout(go, 3000);
     $('.intro__skip', intro).addEventListener('click', skip);
+    // a rotation or real resize mid-intro would throw the framing off: hand over to the site instead
+    const w0 = innerWidth;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - w0) > 40) skip(); });
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
   }
   runIntro();
