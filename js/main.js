@@ -110,6 +110,10 @@
     const wide = cam(s0 * 0.94, W / 2, H / 2);
     const near = cam(s0, W / 2, H / 2);
     const screenShot = cam(s1, scr.x + scr.w / 2, scr.y + scr.h / 2);
+    // the dark velvet front of the folder, in scene units (desktop scale 5.0856, icon 64px for a 240 viewBox)
+    const K = scr.w / 292, face = { x: scr.x + (114 + 80 * 64 / 240) * K, y: scr.y + (50 + 118 * 64 / 240) * K };
+    const sEnd = Math.max(vw / (26 * K), vh / (32 * K)) * 1.35;
+    const intoFolder = cam(sEnd, face.x, face.y);
     const anims = [];
     const move = (frames, duration, easing) => {
       const an = scene.animate(frames, { duration, easing, fill: 'forwards' });
@@ -138,19 +142,17 @@
       .to('.desk__sel', { opacity: 1, duration: 0.12 }, 4.85)
       .add(() => label.classList.add('is-sel'), 4.85)
       .add(click(), 5.12)
-      .to('#fFront', { scaleY: 0.7, skewX: -4, svgOrigin: '120 174', duration: 0.5, ease: 'power2.out' }, 5.32)
-      .to('#fSheet', { y: -30, duration: 0.6, ease: 'power2.out' }, 5.38)
-      .to(cursor, { opacity: 0, duration: 0.3 }, 5.6)
-      // soft hand-off: the whole intro drifts forward and dissolves into the hero
+      // double-click lands: the folder gives a little press, then the camera dives into it
+      .to('.desk__icon', { scale: 0.95, transformOrigin: '50% 60%', duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 5.14)
+      .to(cursor, { opacity: 0, duration: 0.25 }, 5.3)
+      .add(() => move([{ transform: screenShot }, { transform: intoFolder }], 1150, 'cubic-bezier(.64,0,.78,0)'), 5.3)
+      // as the velvet fills the view, the hero (same black) takes over underneath
+      .add(() => heroIn(), 6.2)
       .add(() => {
-        const an = intro.animate(
-          [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }],
-          { duration: 1100, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
-        );
+        const an = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
         anims.push(an);
-      }, 5.85)
-      .add(() => heroIn(), 6.25)
-      .to({}, { duration: 1.15 }, 5.85);
+      }, 6.25)
+      .to({}, { duration: 0.55 }, 6.25);
 
     function finish() {
       if (finished) return;
