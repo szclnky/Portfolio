@@ -177,7 +177,7 @@
     dive.style.transform = diveFrames[0].transform;
 
     // ---------- the cursor's path: a soft curve onto the folder ----------
-    const P0 = [214, 139], P1 = [178, 111], P2 = [147, 93];
+    const P0 = [187, 112], P1 = [172, 108], P2 = [164.5, 106];   // glides in from just right of the folder
     const curFrames = [];
     for (let i = 0; i <= 16; i++) {
       const t = i / 16, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t;
@@ -204,14 +204,11 @@
       play(scene, fade(0, 1), { duration: 450, easing: 'cubic-bezier(.22,.61,.36,1)' });
       play(desk, fade(0, 1), { delay: 1000, duration: 550, easing: 'ease-out' });
       play(vignette, fade(1, 0), { delay: 950, duration: 1100, easing: 'ease-in-out' });
-      play(cursor, fade(0, 1), { delay: 1850, duration: 200, easing: 'ease-out' });
-      play(cursor, curFrames, { delay: 1950, duration: 560, easing: 'cubic-bezier(.45,.05,.3,1)' });
-      // a single tap on the folder
-      play(cursor, press(0.86), { delay: 2540, duration: 160, easing: 'ease-in-out', fill: 'none' });
-      play($('.desk__tap', intro), [{ opacity: 0.95, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1.8)' }], { delay: 2560, duration: 520, easing: 'cubic-bezier(.22,.61,.36,1)' });
-      play($('.desk__sel', intro), fade(0, 1), { delay: 2560, duration: 120 });
-      later(() => label.classList.add('is-sel'), 2560);
-      play(cursor, fade(1, 0), { delay: DIVE, duration: 200 });
+      // the pointer drifts in with a long, soft ease-out, rests, then one tap and it is gone
+      play(cursor, fade(0, 1), { delay: 1650, duration: 260, easing: 'ease-out' });
+      play(cursor, curFrames, { delay: 1650, duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
+      play(cursor, press(0.9), { delay: 2620, duration: 140, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'none' });
+      play(cursor, fade(1, 0), { delay: 2700, duration: 140, easing: 'ease-in' });
       play(dive, fade(1, 1), { delay: DIVE, duration: DIVE_MS });
       play(dive, diveFrames, { delay: DIVE, duration: DIVE_MS, easing: 'linear' });
       // the velvet fills the view, and the hero (the same black) carries on from it
