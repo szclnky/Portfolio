@@ -97,67 +97,129 @@
     const scene = $('.intro__scene', intro);
     const desk = $('.desk', intro);
     const cursor = $('.desk__cursor', intro);
+    const icon = $('.desk__icon', intro);
     const label = $('.desk__label', intro);
+    const vignette = $('.intro__vignette', intro);
     const vw = innerWidth, vh = innerHeight;
-    const W = 2064, H = 1833;
-    const scr = { x: 291, y: 393, w: 1485, h: 819 };
-    // the desktop inside is laid out at 292 x 161 and scaled into the screen
+    const W = 3072, H = 2505;
+    const scr = { x: 465, y: 318, w: 1980, h: 1122 };
+    const K = scr.w / 292;            // desktop px -> scene px
+    const U = 64 / 240;               // folder viewBox unit -> desktop px
 
-    // camera states, as transforms (the camera runs on the compositor for smoothness)
-    const cam = (s, fx, fy) => `translate3d(${(vw / 2 - fx * s).toFixed(2)}px, ${(vh / 2 - fy * s).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
-    const s0 = Math.min(vw * 0.9 / W, vh * 0.88 / H);
+    // ---------- the camera: one continuous path ----------
+    // a shot is { s: scale, x, y: the scene point at the centre of the view }
+    const shot = (s, x, y) => ({ s, x, y });
+    const s0 = Math.min(vw * (vw < 700 ? 0.96 : 0.86) / W, vh * 0.84 / H);
     const s1 = Math.max(vw / scr.w, vh / scr.h) * 1.02;
-    const wide = cam(s0 * 0.94, W / 2, H / 2);
-    const near = cam(s0, W / 2, H / 2);
-    const screenShot = cam(s1, scr.x + scr.w / 2, scr.y + scr.h / 2);
-    // the dark velvet front of the folder, in scene units (desktop scale 5.0856, icon 64px for a 240 viewBox)
-    const K = scr.w / 292, face = { x: scr.x + (114 + 80 * 64 / 240) * K, y: scr.y + (50 + 118 * 64 / 240) * K };
-    const sEnd = Math.max(vw / (26 * K), vh / (32 * K)) * 1.35;
-    const intoFolder = cam(sEnd, face.x, face.y);
-    const anims = [];
-    const move = (frames, duration, easing) => {
-      const an = scene.animate(frames, { duration, easing, fill: 'forwards' });
-      anims.push(an);
-      return an;
+    const scx = scr.x + scr.w / 2, scy = scr.y + scr.h / 2;
+    const lift = -1.5;                // the icon rises a touch under the cursor
+    const iconX = scr.x + 114 * K, iconY = scr.y + (52 + lift) * K;
+    const FX = 66, FY = 122;          // a point on the dark velvet, in folder units
+    const fx = iconX + FX * U * K, fy = iconY + FY * U * K;
+    const A = shot(s0 * 0.93, W / 2, H * 0.46), B = shot(s0, W / 2, H * 0.46);
+    const C = shot(s1, scx, scy);
+    const D = shot(s1 * 1.035, scx + (fx - scx) * 0.12, scy + (fy - scy) * 0.12);
+    const E = shot(D.s * 1.8, fx, fy);
+    const ease = {
+      out: (t) => 1 - Math.pow(1 - t, 3),
+      inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+      sine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
     };
-    scene.style.transform = wide;
-    let finished = false;
+    // zoom about the one point that holds still on screen, at an even perceived rate
+    const lerpShot = (a, b, t) => {
+      const s = a.s * Math.pow(b.s / a.s, t);
+      const u = Math.abs(b.s - a.s) < 1e-6 ? t : (1 / a.s - 1 / s) / (1 / a.s - 1 / b.s);
+      return shot(s, a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u);
+    };
+    const camCss = (p) => `translate3d(${(vw / 2 - p.x * p.s).toFixed(2)}px, ${(vh / 2 - p.y * p.s).toFixed(2)}px, 0) scale(${p.s.toFixed(5)})`;
+    const DIVE = 5250, DIVE_MS = 1400;
+    const segs = [[A, B, 1600, ease.out], [B, C, 1800, ease.inOut], [C, D, DIVE - 3400, ease.sine], [D, E, DIVE_MS, ease.inOut]];
+    const total = segs.reduce((n, sg) => n + sg[2], 0);
+    const camFrames = [];
+    let at = 0;
+    segs.forEach(([a, b, dur, fn], i) => {
+      const steps = Math.max(8, Math.round(dur / 20));
+      for (let k = i ? 1 : 0; k <= steps; k++) {
+        const t = k / steps;
+        camFrames.push({ offset: Math.min(1, (at + dur * t) / total), transform: camCss(lerpShot(a, b, fn(t))) });
+      }
+      at += dur;
+    });
+    camFrames[camFrames.length - 1].offset = 1;
+    scene.style.transform = camFrames[0].transform;
 
-    const click = () => gsap.timeline()
-      .to(cursor, { scale: 0.8, duration: 0.07, ease: 'power1.in' })
-      .to(cursor, { scale: 1, duration: 0.12, ease: 'power1.out' });
+    // ---------- the dive: a crisp vector copy of the folder flies up to fill the view ----------
+    // it is drawn at its final size, so it stays sharp all the way in
+    const unit = Math.max(vw / 116, vh / 72) * 1.02;          // px per folder unit once the velvet fills the view
+    const dive = d.createElement('div');
+    dive.className = 'intro__dive';
+    const art = icon.cloneNode(true);
+    art.removeAttribute('class');
+    const defs = art.querySelector('defs');
+    if (defs) defs.remove();                                   // reuse the original gradients and lace
+    dive.appendChild(art);
+    Object.assign(dive.style, {
+      left: `${vw / 2 - FX * unit}px`, top: `${vh / 2 - FY * unit}px`,
+      width: `${240 * unit}px`, height: `${180 * unit}px`,
+      transformOrigin: `${FX * unit}px ${FY * unit}px`,
+    });
+    intro.insertBefore(dive, vignette);
+    const fsx = vw / 2 + (fx - D.x) * D.s, fsy = vh / 2 + (fy - D.y) * D.s;   // where the velvet point sits as the dive begins
+    const k0 = (U * K * D.s) / unit;
+    const qx = (fsx - k0 * vw / 2) / (1 - k0), qy = (fsy - k0 * vh / 2) / (1 - k0);
+    const diveFrames = [];
+    for (let i = 0; i <= 70; i++) {
+      const k = Math.pow(k0, 1 - ease.inOut(i / 70));
+      const px = qx + k * (vw / 2 - qx), py = qy + k * (vh / 2 - qy);
+      diveFrames.push({ transform: `translate3d(${(px - vw / 2).toFixed(2)}px, ${(py - vh / 2).toFixed(2)}px, 0) scale(${k.toFixed(5)})` });
+    }
+    dive.style.transform = diveFrames[0].transform;
 
-    gsap.set(cursor, { x: 214, y: 124, force3D: true });
+    // ---------- the cursor's path: a soft curve onto the folder ----------
+    const P0 = [214, 126], P1 = [178, 98], P2 = [147, 80];
+    const curFrames = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t;
+      curFrames.push({ transform: `translate3d(${(a * P0[0] + b * P1[0] + c * P2[0]).toFixed(2)}px, ${(a * P0[1] + b * P1[1] + c * P2[1]).toFixed(2)}px, 0)` });
+    }
+    cursor.style.transform = curFrames[0].transform;
 
-    const tl = gsap.timeline({ onComplete: finish, paused: true });
-    tl.add(() => move([{ transform: wide }, { transform: near }], 1700, 'cubic-bezier(.25,.1,.25,1)'), 0)
-      .to(scene, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0)
-      // the screen wakes and the cursor appears
-      .to(desk, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 0.95)
-      .to(cursor, { opacity: 1, duration: 0.2 }, 1.45)
-      .add(() => move([{ transform: near }, { transform: screenShot }], 1800, 'cubic-bezier(.65,0,.35,1)'), 1.7)
-      .to(cursor, { keyframes: { x: [214, 192, 166, 147], y: [124, 104, 88, 78] }, duration: 1.3, ease: 'power2.inOut' }, 3.4)
-      .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 4.55)
-      .add(click(), 4.85)
-      .to('.desk__sel', { opacity: 1, duration: 0.12 }, 4.85)
-      .add(() => label.classList.add('is-sel'), 4.85)
-      .add(click(), 5.12)
-      // double-click lands: the folder gives a little press, then the camera dives into it
-      .to('.desk__icon', { scale: 0.95, transformOrigin: '50% 60%', duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 5.14)
-      .to(cursor, { opacity: 0, duration: 0.25 }, 5.3)
-      .add(() => move([{ transform: screenShot }, { transform: intoFolder }], 1150, 'cubic-bezier(.64,0,.78,0)'), 5.3)
-      // as the velvet fills the view, the hero (same black) takes over underneath
-      .add(() => heroIn(), 6.2)
-      .add(() => {
-        const an = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-        anims.push(an);
-      }, 6.25)
-      .to({}, { duration: 0.55 }, 6.25);
+    const anims = [], timers = [];
+    let finished = false, started = false;
+    const play = (el, frames, opts) => { const an = el.animate(frames, { fill: 'forwards', ...opts }); anims.push(an); return an; };
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const fade = (from, to) => [{ opacity: from }, { opacity: to }];
+    const press = (s) => [{ scale: '1' }, { scale: String(s), offset: 0.4 }, { scale: '1' }];
+
+    function begin() {
+      if (started || finished) return;
+      started = true;
+      // everything below runs on the compositor, scheduled up front: no main-thread hiccup can make it stutter
+      play(scene, camFrames, { duration: total, easing: 'linear' });
+      play(scene, fade(0, 1), { duration: 1100, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      play(desk, fade(0, 1), { delay: 1000, duration: 800, easing: 'ease-out' });
+      play(vignette, fade(1, 0), { delay: 2000, duration: 1400, easing: 'ease-in-out' });
+      play(cursor, fade(0, 1), { delay: 2600, duration: 300, easing: 'ease-out' });
+      play(cursor, curFrames, { delay: 3300, duration: 1300, easing: 'cubic-bezier(.45,.05,.3,1)' });
+      play(icon, [{ translate: '0 0' }, { translate: `0 ${lift}px` }], { delay: 4450, duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      play(cursor, press(0.8), { delay: 4750, duration: 190, easing: 'ease-in-out', fill: 'none' });
+      play($('.desk__sel', intro), fade(0, 1), { delay: 4750, duration: 120 });
+      later(() => label.classList.add('is-sel'), 4750);
+      play(cursor, press(0.8), { delay: 5000, duration: 190, easing: 'ease-in-out', fill: 'none' });
+      play(icon, press(0.95), { delay: 5020, duration: 180, easing: 'ease-in-out', fill: 'none' });
+      play(cursor, fade(1, 0), { delay: DIVE, duration: 250 });
+      play(dive, fade(1, 1), { delay: DIVE, duration: DIVE_MS });
+      play(dive, diveFrames, { delay: DIVE, duration: DIVE_MS, easing: 'linear' });
+      // the velvet fills the view, and the hero (the same black) carries on from it
+      later(heroIn, DIVE + 950);
+      play(intro, fade(1, 0), { delay: DIVE + 1000, duration: 650, easing: 'cubic-bezier(.4,0,.2,1)' });
+      later(finish, DIVE + 1700);
+    }
 
     function finish() {
       if (finished) return;
       finished = true;
-      tl.kill();
+      timers.forEach(clearTimeout);
       anims.forEach((an) => an.cancel());
       intro.remove();
       root.classList.remove('intro-lock');
@@ -167,18 +229,18 @@
     }
     function skip() {
       if (finished) return;
-      tl.pause();
+      timers.forEach(clearTimeout);
       heroIn();
       const an = intro.animate([{ opacity: getComputedStyle(intro).opacity }, { opacity: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
       an.onfinish = finish;
     }
     const photo = $('.intro__photo', intro);
-    let started = false;
-    const start = () => { if (!started && !finished) { started = true; tl.play(); } };
-    const ready = () => (photo.decode ? photo.decode().catch(() => {}) : Promise.resolve()).then(start);
+    // wait until the photo is decoded, then give the browser two frames to settle before rolling
+    const go = () => requestAnimationFrame(() => requestAnimationFrame(begin));
+    const ready = () => (photo.decode ? photo.decode().catch(() => {}) : Promise.resolve()).then(go);
     if (photo.complete) ready();
-    else { photo.addEventListener('load', ready, { once: true }); photo.addEventListener('error', start, { once: true }); }
-    setTimeout(start, 3000);
+    else { photo.addEventListener('load', ready, { once: true }); photo.addEventListener('error', go, { once: true }); }
+    setTimeout(go, 3000);
     $('.intro__skip', intro).addEventListener('click', skip);
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
   }
