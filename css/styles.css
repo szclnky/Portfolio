@@ -1097,3 +1097,12 @@ button { font: inherit; color: inherit; }
   .timeline__line { left: 53.5px; }
   .timeline__item h3 { font-size: 17.5px; }
 }
+
+/* lace trim: a real lace ribbon, repeated along the seam between sections.
+   down = satin edge against the dark section above, scallops falling onto the light one; up = mirrored */
+.lace {
+  display: block; width: 100%; height: clamp(54px, 5.2vw, 76px); margin-block: -1px;
+  background-image: url(../assets/lace.png); background-repeat: repeat-x;
+  background-size: auto 100%; background-position: center top;
+}
+.lace--up { transform: scaleY(-1); }
