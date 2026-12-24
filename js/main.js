@@ -74,8 +74,7 @@
     heroStarted = true;
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl
-      .fromTo('.hw-1', { clipPath: 'inset(-30% 100% -30% -15%)' }, { clipPath: 'inset(-30% -15% -30% -15%)', duration: 1.1, ease: 'power2.inOut' }, 0.2)   // written in, line by line
-      .fromTo('.hw-2', { clipPath: 'inset(-30% 100% -30% -15%)' }, { clipPath: 'inset(-30% -15% -30% -15%)', duration: 1.2, ease: 'power2.inOut' }, 0.95)
+      .fromTo('.hero__word', { clipPath: 'inset(-30% 100% -30% -8%)' }, { clipPath: 'inset(-30% -8% -30% -8%)', duration: 1.6, ease: 'power2.inOut' }, 0.2)   // written in, left to right
       .from('.hero__welcome', { autoAlpha: 0, x: -16, duration: 1.2, ease: 'power2.out' }, 1.0)
       .fromTo('.hero__ribbon', { autoAlpha: 0, scale: 2.6, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: 8, duration: 0.42, ease: 'power4.in' }, 1.2)
       .to('.hero__ribbon', { scaleX: 1.08, scaleY: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, '>')
