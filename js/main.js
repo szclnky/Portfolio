@@ -113,7 +113,7 @@
     const s0 = Math.min(vw * (vw < 700 ? 0.94 : 0.8) / 1920, vh * 0.78 / 1548);   // the open laptop is 1920 x 1548
     const s1 = Math.max(vw / scr.w, vh / scr.h) * 1.02;
     const scx = scr.x + scr.w / 2, scy = scr.y + scr.h / 2;
-    const lift = -1.5;                // the icon rises a touch under the cursor
+    const lift = 0;
     const iconX = scr.x + 114 * K, iconY = scr.y + (65 + lift) * K;
     const FX = 70, FY = 122;          // a point on the dark velvet, in folder units
     const fx = iconX + FX * U * K, fy = iconY + FY * U * K;
@@ -206,12 +206,11 @@
       play(vignette, fade(1, 0), { delay: 950, duration: 1100, easing: 'ease-in-out' });
       play(cursor, fade(0, 1), { delay: 1850, duration: 200, easing: 'ease-out' });
       play(cursor, curFrames, { delay: 1950, duration: 560, easing: 'cubic-bezier(.45,.05,.3,1)' });
-      play(icon, [{ translate: '0 0' }, { translate: `0 ${lift}px` }], { delay: 2440, duration: 220, easing: 'cubic-bezier(.22,.61,.36,1)' });
       // a single tap on the folder
-      play(cursor, press(0.82), { delay: 2540, duration: 170, easing: 'ease-in-out', fill: 'none' });
+      play(cursor, press(0.86), { delay: 2540, duration: 160, easing: 'ease-in-out', fill: 'none' });
+      play($('.desk__tap', intro), [{ opacity: 0.95, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1.8)' }], { delay: 2560, duration: 520, easing: 'cubic-bezier(.22,.61,.36,1)' });
       play($('.desk__sel', intro), fade(0, 1), { delay: 2560, duration: 120 });
       later(() => label.classList.add('is-sel'), 2560);
-      play(icon, press(0.96), { delay: 2560, duration: 170, easing: 'ease-in-out', fill: 'none' });
       play(cursor, fade(1, 0), { delay: DIVE, duration: 200 });
       play(dive, fade(1, 1), { delay: DIVE, duration: DIVE_MS });
       play(dive, diveFrames, { delay: DIVE, duration: DIVE_MS, easing: 'linear' });
