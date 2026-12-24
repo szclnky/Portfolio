@@ -1,0 +1,79 @@
+/* =========================================================
+   CHRISTMAS EDITION — layered on top of the default design.
+   Loaded only on its dates (see js/events.js); delete this file
+   and js/events/christmas.js to remove the edition entirely.
+   ========================================================= */
+
+/* the hero's own content stays above the decorations */
+[data-event="christmas"] .hero__inner { position: relative; z-index: 2; }
+[data-event="christmas"] .footer__bar { position: relative; z-index: 1; }
+
+/* ---------- soft snow ---------- */
+.xm-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+/* ---------- hanging baubles ---------- */
+.xm-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.xm-hang {
+  position: absolute; top: 0; left: var(--x);
+  width: var(--size); transform: translate(-50%, 0);
+  visibility: hidden;
+}
+.xm-on .xm-hang { visibility: visible; }
+.xm-sway, .xm-swing { transform-origin: 50% 0; }
+.xm-sway { animation: xmSway var(--dur) ease-in-out var(--delay) infinite alternate; }
+@keyframes xmSway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+
+.xm-swing { position: relative; display: flex; flex-direction: column; align-items: center; will-change: transform; }
+.xm-ribbon {
+  display: block; width: 2px; height: var(--len);
+  background: linear-gradient(90deg, #BDB2A2, #F6F0E6 45%, #CFC5B6);
+  box-shadow: 0 0 1px rgba(0,0,0,.35);
+}
+.xm-ball, .xm-tagcard {
+  display: block; width: 100%; height: auto; margin-top: -2px;
+  pointer-events: auto; cursor: pointer;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.4));
+  -webkit-tap-highlight-color: transparent;
+}
+.xm-tagcard { margin-top: -6px; filter: drop-shadow(0 10px 14px rgba(0,0,0,.4)); }
+.xm-tagtext { font-family: var(--f-script); font-size: 25px; fill: var(--ink); }
+.xm-tagfrom { font-family: var(--f-caps); font-size: 6.4px; letter-spacing: .22em; text-transform: uppercase; fill: var(--muted); }
+
+/* the same satin bow as the hero, tied where the ribbon meets the bauble */
+.xm-bow {
+  position: absolute; left: 50%; top: calc(var(--len) - var(--size) * .2);
+  width: calc(var(--size) * .5); height: auto; transform: translateX(-50%) rotate(-4deg);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); pointer-events: none;
+}
+.xm-hang--tag .xm-bow { top: calc(var(--len) - var(--size) * .3); width: calc(var(--size) * .62); }
+
+/* ---------- holly tucked under the bow ---------- */
+.xm-hollywrap {
+  position: absolute; z-index: 1; pointer-events: none;
+  width: clamp(56px, 6.4vw, 100px);
+  top: calc(clamp(10px, 1.6vw, 26px) + clamp(64px, 7.5vw, 118px) * .42);
+  right: calc(clamp(-92px, -5.8vw, -40px) + clamp(64px, 7.5vw, 118px) * .38);
+  opacity: 0;
+}
+.xm-holly { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+.xm-on .xm-hollywrap { animation: xmHolly .9s cubic-bezier(.2,.8,.2,1) 1.9s forwards; }
+@keyframes xmHolly { from { opacity: 0; transform: translateY(6px) scale(.85) rotate(-8deg); } to { opacity: 1; transform: none; } }
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 900px) {
+  .xm-hang--2, .xm-hang--3 { display: none; }
+  .xm-hang--1 { --x: 9% !important; --len: 96px !important; --size: 60px !important; }
+  .xm-hang--4 { --x: 90% !important; --len: 84px !important; --size: 46px !important; }
+}
+@media (max-width: 560px) {
+  /* phones: the title spans the width, so the hero gains a band of space above it for the decorations */
+  [data-event="christmas"] .hero { padding-top: calc(clamp(36px, 4vw, 56px) + 78px); }
+  .xm-hang--1 { --x: 12% !important; --len: 22px !important; --size: 46px !important; }
+  .xm-hang--4 { --x: 88% !important; --len: 16px !important; --size: 40px !important; }
+  .xm-hollywrap { width: 10vw; top: calc(2vw + 12vw * .42); right: calc(-11vw + 12vw * .38); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-sway { animation: none; }
+  .xm-hollywrap { opacity: 1; animation: none !important; }
+}
