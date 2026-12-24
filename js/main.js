@@ -660,3 +660,16 @@
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
+
+/* Certificate viewer — the real certificate, opened from its ticket */
+(function () {
+  const dlg = document.getElementById('certview');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const img = dlg.querySelector('.certview__img'), cap = dlg.querySelector('.certview__title');
+  document.querySelectorAll('.ticket__view').forEach((b) => b.addEventListener('click', () => {
+    img.src = b.dataset.cert; img.alt = b.dataset.title + ' — certificate'; cap.textContent = b.dataset.title;
+    dlg.showModal();
+  }));
+  dlg.querySelector('.certview__close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+})();

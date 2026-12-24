@@ -1177,3 +1177,19 @@ button { font: inherit; color: inherit; }
 .ticket__detail { font: italic 400 16px/1.45 var(--f-serif); color: var(--muted); margin: 4px 0 12px; text-wrap: pretty; }
 .ticket__name { font-size: clamp(30px, 2.6vw, 36px); }
 .ticket__month { color: var(--ivory); opacity: .75; margin-top: 8px; }
+
+/* certificates: the school on every ticket, and a way to see the real certificate */
+.ticket .caps--xs { line-height: 1.6; }
+.ticket__view { margin-top: 14px; color: var(--ivory); background: none; border: 0; padding: 2px 0; cursor: pointer; font: 500 10px/1 var(--f-caps); letter-spacing: .24em; text-transform: uppercase; }
+.certview { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; overflow: visible; }
+.certview::backdrop { background: rgba(14, 11, 12, .82); backdrop-filter: blur(3px); }
+.certview__paper { margin: 0; background: var(--ivory); padding: clamp(14px, 2vw, 24px); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); position: relative; }
+.certview__img { display: block; width: 100%; height: auto; max-height: calc(92vh - 120px); object-fit: contain; }
+.certview__title { text-align: center; font-size: clamp(26px, 2.6vw, 34px); color: var(--ink); margin-top: 10px; }
+.certview__close { position: absolute; top: -34px; right: 0; color: var(--ivory); background: none; border: 0; cursor: pointer; font-size: 11px; letter-spacing: .24em; }
+.certview[open] .certview__paper { animation: certIn .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes certIn { from { opacity: 0; transform: translateY(18px) rotate(-1deg) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* "welcome to my", a size up */
+.hero__welcome { font-size: clamp(14px, 1.25vw, 19px); }
+@media (max-width: 560px) { .hero__welcome { font-size: 3.3vw; } }
