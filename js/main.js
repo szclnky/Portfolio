@@ -74,11 +74,27 @@
     tl
       .fromTo('.hero__word', { clipPath: 'inset(100% -5% -5% -5%)', yPercent: 18 }, { clipPath: 'inset(-5% -5% -5% -5%)', yPercent: 0, duration: 1.4, ease: 'power3.out' }, 0.2)
       .from('.hero__welcome', { autoAlpha: 0, x: -16, duration: 1.2, ease: 'power2.out' }, 1.0)
-      .from('.hero__ribbon', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 1.2)
-      .to('.hero__ribbon', { keyframes: { rotation: [8, -6, 14, -2, 10, 8] }, duration: 1.1, ease: 'sine.inOut', transformOrigin: '50% 20%' }, '>-0.1')
+      .fromTo('.hero__ribbon', { autoAlpha: 0, scale: 2.6, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: 8, duration: 0.42, ease: 'power4.in' }, 1.2)
+      .to('.hero__ribbon', { scaleX: 1.08, scaleY: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, '>')
       .from('.hero__foot > *', { y: 22, opacity: 0, duration: 1, stagger: 0.12 }, 1.7);
   }
   requestAnimationFrame(heroIn);
+
+  /* Bow shakes when hovered or tapped */
+  const ribbon = $('.hero__ribbon');
+  if (ribbon && hasGSAP && !reduce) {
+    let shaking = false;
+    const shake = () => {
+      if (shaking) return;
+      shaking = true;
+      gsap.to(ribbon, {
+        keyframes: { rotation: [8, -8, 16, -4, 12, 8] }, duration: 0.8, ease: 'sine.inOut',
+        transformOrigin: '50% 20%', onComplete: () => { shaking = false; }
+      });
+    };
+    ribbon.addEventListener('mouseenter', shake);
+    ribbon.addEventListener('click', shake);
+  }
 
   /* =========================================================
      Nav — hide on scroll down, show on scroll up; mobile menu

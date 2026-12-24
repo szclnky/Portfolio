@@ -1057,3 +1057,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 560px) { .hero__ribbon { top: 1vw; right: -8vw; } }
 @media (max-width: 560px) { .hero__ribbon { width: 12vw; right: -11vw; top: 2vw; } }
 #projects::after { display: none; }
+
+/* round 17: clickable bow, serif-italic photo notes */
+.hero__ribbon { pointer-events: auto; cursor: pointer; }
+.snap__notes text { font-family: var(--f-serif); font-style: italic; font-size: 26px; letter-spacing: .01em; }
+@media (max-width: 760px) { .snap__notes text { font-size: 30px; } }
