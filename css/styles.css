@@ -1270,3 +1270,6 @@ button { font: inherit; color: inherit; }
 .cv__paper, .rsvp { transform: none !important; }
 .cv__block i { transform: none; }
 .rsvp__title { margin-bottom: 18px; }
+/* "welcome to my" lifted a little above the signature */
+.hero__welcome { margin-bottom: 0; }
+@media (max-width: 560px) { .hero__welcome { margin-bottom: .1em; } }
