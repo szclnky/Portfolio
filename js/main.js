@@ -119,7 +119,7 @@
     const fx = iconX + FX * U * K, fy = iconY + FY * U * K;
     const A = shot(s0 * 0.94, 1017, 930), B = shot(s0, 1017, 912);
     const C = shot(s1, scx, scy);
-    const D = shot(s1 * 1.035, scx + (fx - scx) * 0.12, scy + (fy - scy) * 0.12);
+    const D = shot(s1 * 1.012, scx + (fx - scx) * 0.12, scy + (fy - scy) * 0.12);
     const E = shot(D.s * 1.8, fx, fy);
     const ease = {
       out: (t) => 1 - Math.pow(1 - t, 3),
@@ -133,8 +133,8 @@
       return shot(s, a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u);
     };
     const camCss = (p) => `translate3d(${(vw / 2 - p.x * p.s).toFixed(2)}px, ${(vh / 2 - p.y * p.s).toFixed(2)}px, 0) scale(${p.s.toFixed(5)})`;
-    const DIVE = 3900, DIVE_MS = 1100;
-    const segs = [[A, B, 1300, ease.out], [B, C, 1200, ease.inOut], [C, D, DIVE - 2500, ease.sine], [D, E, DIVE_MS, ease.inOut]];
+    const DIVE = 2800, DIVE_MS = 1000;
+    const segs = [[A, B, 1050, ease.out], [B, C, 1050, ease.inOut], [C, D, DIVE - 2100, ease.sine], [D, E, DIVE_MS, ease.inOut]];
     const total = segs.reduce((n, sg) => n + sg[2], 0);
     const camFrames = [];
     let at = 0;
@@ -201,24 +201,24 @@
       const pr = lid.play();
       if (pr && pr.catch) pr.catch(() => { lid.style.visibility = 'hidden'; });
       play(scene, camFrames, { duration: total, easing: 'linear' });
-      play(scene, fade(0, 1), { duration: 500, easing: 'cubic-bezier(.22,.61,.36,1)' });
-      play(desk, fade(0, 1), { delay: 1350, duration: 600, easing: 'ease-out' });
-      play(vignette, fade(1, 0), { delay: 1300, duration: 1100, easing: 'ease-in-out' });
-      play(cursor, fade(0, 1), { delay: 2200, duration: 250, easing: 'ease-out' });
-      play(cursor, curFrames, { delay: 2450, duration: 800, easing: 'cubic-bezier(.45,.05,.3,1)' });
-      play(icon, [{ translate: '0 0' }, { translate: `0 ${lift}px` }], { delay: 3200, duration: 250, easing: 'cubic-bezier(.22,.61,.36,1)' });
-      play(cursor, press(0.8), { delay: 3420, duration: 170, easing: 'ease-in-out', fill: 'none' });
-      play($('.desk__sel', intro), fade(0, 1), { delay: 3420, duration: 110 });
-      later(() => label.classList.add('is-sel'), 3420);
-      play(cursor, press(0.8), { delay: 3620, duration: 170, easing: 'ease-in-out', fill: 'none' });
-      play(icon, press(0.95), { delay: 3640, duration: 170, easing: 'ease-in-out', fill: 'none' });
-      play(cursor, fade(1, 0), { delay: DIVE, duration: 220 });
+      play(scene, fade(0, 1), { duration: 450, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      play(desk, fade(0, 1), { delay: 1000, duration: 550, easing: 'ease-out' });
+      play(vignette, fade(1, 0), { delay: 950, duration: 1100, easing: 'ease-in-out' });
+      play(cursor, fade(0, 1), { delay: 1850, duration: 200, easing: 'ease-out' });
+      play(cursor, curFrames, { delay: 1950, duration: 560, easing: 'cubic-bezier(.45,.05,.3,1)' });
+      play(icon, [{ translate: '0 0' }, { translate: `0 ${lift}px` }], { delay: 2440, duration: 220, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      // a single tap on the folder
+      play(cursor, press(0.82), { delay: 2540, duration: 170, easing: 'ease-in-out', fill: 'none' });
+      play($('.desk__sel', intro), fade(0, 1), { delay: 2560, duration: 120 });
+      later(() => label.classList.add('is-sel'), 2560);
+      play(icon, press(0.96), { delay: 2560, duration: 170, easing: 'ease-in-out', fill: 'none' });
+      play(cursor, fade(1, 0), { delay: DIVE, duration: 200 });
       play(dive, fade(1, 1), { delay: DIVE, duration: DIVE_MS });
       play(dive, diveFrames, { delay: DIVE, duration: DIVE_MS, easing: 'linear' });
       // the velvet fills the view, and the hero (the same black) carries on from it
-      later(heroIn, DIVE + 720);
-      play(intro, fade(1, 0), { delay: DIVE + 760, duration: 560, easing: 'cubic-bezier(.4,0,.2,1)' });
-      later(finish, DIVE + 1360);
+      later(heroIn, DIVE + 700);
+      play(intro, fade(1, 0), { delay: DIVE + 750, duration: 500, easing: 'cubic-bezier(.4,0,.2,1)' });
+      later(finish, DIVE + 1300);
     }
 
     function finish() {

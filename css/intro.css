@@ -4,7 +4,7 @@
 .intro { display: none; }
 .js .intro {
   display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden;
-  background: #FFFFFF;
+  background: #FAF7EF;
   animation: introFailsafe .6s ease 16s forwards;
 }
 @keyframes introFailsafe { to { opacity: 0; visibility: hidden; } }
@@ -13,7 +13,7 @@
 
 .intro__scene { position: absolute; left: 0; top: 0; width: 2040px; height: 1800px; transform-origin: 0 0; opacity: 0; backface-visibility: hidden; will-change: transform, opacity; }
 .intro__photo, .intro__lid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.intro__lid { object-fit: fill; background: #fff; }
+.intro__lid { object-fit: fill; background: #FAF7EF; }
 /* soft lens falloff, gone once the camera is in close */
 .intro__vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 46%, rgba(20,16,17,0) 55%, rgba(20,16,17,.075) 100%); }
 
