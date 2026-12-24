@@ -63,3 +63,5 @@
 .desk__icon { transform-origin: 50% 60%; }
 .desk__cursor { transform-origin: .29px .29px; }
 .intro__vignette { z-index: 2; }
+.intro__dive svg { position: absolute; inset: 0; }
+.intro__dive-lace { will-change: opacity; }

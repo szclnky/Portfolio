@@ -115,12 +115,15 @@
     const scx = scr.x + scr.w / 2, scy = scr.y + scr.h / 2;
     const lift = 0;
     const iconX = scr.x + 114 * K, iconY = scr.y + (65 + lift) * K;
-    const FX = 70, FY = 122;          // a point on the dark velvet, in folder units
+    const FX = 80, FY = 115;          // the tap point: on the black velvet of the folder, in folder units
     const fx = iconX + FX * U * K, fy = iconY + FY * U * K;
     const A = shot(s0 * 0.94, 1017, 930), B = shot(s0, 1017, 912);
     const C = shot(s1, scx, scy);
-    const D = shot(s1 * 1.012, scx + (fx - scx) * 0.12, scy + (fy - scy) * 0.12);
-    const E = shot(D.s * 1.8, fx, fy);
+    const D = shot(s1 * 1.012, scx, scy);
+    // where the tap point sits on screen; the dive is a pure zoom about it, so nothing slides
+    const Qx = vw / 2 + (fx - D.x) * D.s, Qy = vh / 2 + (fy - D.y) * D.s;
+    const sE = D.s * 1.8;
+    const E = shot(sE, fx - (Qx - vw / 2) / sE, fy - (Qy - vh / 2) / sE);
     const ease = {
       out: (t) => 1 - Math.pow(1 - t, 3),
       inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
@@ -151,39 +154,40 @@
 
     // ---------- the dive: a crisp vector copy of the folder flies up to fill the view ----------
     // it is drawn at its final size, so it stays sharp all the way in
-    const unit = Math.max(vw / 116, vh / 72) * 1.25;          // px per folder unit once the velvet fills the view
+    // px per folder unit at the end: the velvet front (8..232 x 42..174) must cover the view around the tap point
+    const unit = Math.max(Qx / 70, (vw - Qx) / 142, Qy / 67, (vh - Qy) / 49) * 1.2;
     const dive = d.createElement('div');
     dive.className = 'intro__dive';
-    const art = icon.cloneNode(true);
-    art.removeAttribute('class');
-    const defs = art.querySelector('defs');
-    if (defs) defs.remove();                                   // reuse the original gradients and lace
-    dive.appendChild(art);
+    const makeArt = (withLace) => {
+      const art = icon.cloneNode(true);
+      art.removeAttribute('class');
+      const defs = art.querySelector('defs');
+      if (defs) defs.remove();                                 // reuse the original gradients and lace
+      if (!withLace) { const lace = art.querySelector('g[clip-path]'); if (lace) lace.remove(); }
+      art.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      return art;
+    };
+    const laceArt = makeArt(true);
+    laceArt.classList.add('intro__dive-lace');
+    dive.append(makeArt(false), laceArt);                      // velvet below, lace on its own layer above
     Object.assign(dive.style, {
-      left: `${vw / 2 - FX * unit}px`, top: `${vh / 2 - FY * unit}px`,
+      left: `${Qx - FX * unit}px`, top: `${Qy - FY * unit}px`,
       width: `${240 * unit}px`, height: `${180 * unit}px`,
       transformOrigin: `${FX * unit}px ${FY * unit}px`,
     });
     intro.insertBefore(dive, vignette);
-    const fsx = vw / 2 + (fx - D.x) * D.s, fsy = vh / 2 + (fy - D.y) * D.s;   // where the velvet point sits as the dive begins
-    const k0 = (U * K * D.s) / unit;
-    const qx = (fsx - k0 * vw / 2) / (1 - k0), qy = (fsy - k0 * vh / 2) / (1 - k0);
+    const k0 = (U * K * D.s) / unit;                           // starts exactly on top of the real folder
     const diveFrames = [];
-    for (let i = 0; i <= 70; i++) {
-      const k = Math.pow(k0, 1 - ease.inOut(i / 70));
-      const px = qx + k * (vw / 2 - qx), py = qy + k * (vh / 2 - qy);
-      diveFrames.push({ transform: `translate3d(${(px - vw / 2).toFixed(2)}px, ${(py - vh / 2).toFixed(2)}px, 0) scale(${k.toFixed(5)})` });
-    }
+    for (let i = 0; i <= 70; i++) diveFrames.push({ transform: `scale(${Math.pow(k0, 1 - ease.inOut(i / 70)).toFixed(5)})` });
     dive.style.transform = diveFrames[0].transform;
 
-    // ---------- the cursor's path: a soft curve onto the folder ----------
-    const P0 = [187, 112], P1 = [172, 108], P2 = [164.5, 106];   // glides in from just right of the folder
-    const curFrames = [];
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t;
-      curFrames.push({ transform: `translate3d(${(a * P0[0] + b * P1[0] + c * P2[0]).toFixed(2)}px, ${(a * P0[1] + b * P1[1] + c * P2[1]).toFixed(2)}px, 0)` });
-    }
-    cursor.style.transform = curFrames[0].transform;
+    // ---------- the cursor: straight to the tap point, its tip exactly on it ----------
+    const TIP = 0.29;                                          // the arrow's tip inside its own box, in desktop px
+    const tapX = 114 + FX * U - TIP, tapY = 65 + FY * U - TIP;
+    const P0 = [tapX + 62, tapY + 40];
+    // position on the translate property, so the click's scale presses in place instead of shifting it
+    const curFrames = [P0, [tapX, tapY]].map(([x, y]) => ({ translate: `${x.toFixed(2)}px ${y.toFixed(2)}px` }));
+    cursor.style.translate = curFrames[0].translate;
 
     const anims = [], timers = [];
     let finished = false, started = false;
@@ -204,11 +208,14 @@
       play(scene, fade(0, 1), { duration: 450, easing: 'cubic-bezier(.22,.61,.36,1)' });
       play(desk, fade(0, 1), { delay: 1000, duration: 550, easing: 'ease-out' });
       play(vignette, fade(1, 0), { delay: 950, duration: 1100, easing: 'ease-in-out' });
-      // the pointer drifts in with a long, soft ease-out, rests, then one tap and it is gone
-      play(cursor, fade(0, 1), { delay: 1650, duration: 260, easing: 'ease-out' });
-      play(cursor, curFrames, { delay: 1650, duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
-      play(cursor, press(0.9), { delay: 2620, duration: 140, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'none' });
-      play(cursor, fade(1, 0), { delay: 2700, duration: 140, easing: 'ease-in' });
+      // the pointer travels straight to the folder and settles, then one clear click
+      play(cursor, fade(0, 1), { delay: 1650, duration: 200, easing: 'ease-out' });
+      play(cursor, curFrames, { delay: 1650, duration: 760, easing: 'cubic-bezier(.25,.8,.25,1)' });
+      play(cursor, [{ scale: '1' }, { scale: '.8', offset: 0.35 }, { scale: '.8', offset: 0.6 }, { scale: '1' }], { delay: 2470, duration: 230, easing: 'ease-in-out', fill: 'none' });
+      play($('.desk__sel', intro), fade(0, 1), { delay: 2510, duration: 90, easing: 'ease-out' });
+      later(() => label.classList.add('is-sel'), 2510);
+      play(cursor, fade(1, 0), { delay: DIVE, duration: 150, easing: 'ease-in' });
+      play(laceArt, fade(1, 0), { delay: DIVE + 120, duration: 480, easing: 'ease-in-out' });
       play(dive, fade(1, 1), { delay: DIVE, duration: DIVE_MS });
       play(dive, diveFrames, { delay: DIVE, duration: DIVE_MS, easing: 'linear' });
       // the velvet fills the view, and the hero (the same black) carries on from it
