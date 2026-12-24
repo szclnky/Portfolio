@@ -68,8 +68,10 @@
   /* =========================================================
      Hero entrance — "Port" and "folio" are written in, the bow settles
      ========================================================= */
+  let heroStarted = false;
   function heroIn() {
-    if (!hasGSAP || reduce) return;
+    if (heroStarted || !hasGSAP || reduce) return;
+    heroStarted = true;
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl
       .fromTo('.hero__word', { clipPath: 'inset(100% -5% -5% -5%)', yPercent: 18 }, { clipPath: 'inset(-5% -5% -5% -5%)', yPercent: 0, duration: 1.4, ease: 'power3.out' }, 0.2)
@@ -78,7 +80,87 @@
       .to('.hero__ribbon', { scaleX: 1.08, scaleY: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, '>')
       .from('.hero__foot > *', { y: 22, opacity: 0, duration: 1, stagger: 0.12 }, 1.7);
   }
-  requestAnimationFrame(heroIn);
+
+  /* =========================================================
+     Intro — she types, clicks, we zoom into the screen,
+     the cursor double-clicks the lace folder, the site opens
+     ========================================================= */
+  function runIntro() {
+    const intro = $('#intro');
+    if (!intro) { requestAnimationFrame(heroIn); return; }
+    if (!hasGSAP || reduce) { intro.remove(); requestAnimationFrame(heroIn); return; }
+
+    root.classList.add('intro-lock');
+    if (lenis) lenis.stop();
+    window.scrollTo(0, 0);
+
+    const scene = $('.intro__scene', intro);
+    const desk = $('.desk', intro);
+    const cursor = $('.desk__cursor', intro);
+    const label = $('.desk__label', intro);
+    const vw = innerWidth, vh = innerHeight;
+    const place = (s, fx, fy) => ({ scale: s, x: vw / 2 - fx * s, y: vh / 2 - fy * s });
+    const s0 = Math.min(Math.max(vw / 1600, vh / 1000), vw / 900);
+    const scr = { x: 945, y: 290, w: 270, h: 210 };
+    const s1 = Math.max(vw / scr.w, vh / scr.h);
+    let finished = false;
+
+    const typing = gsap.timeline({ repeat: -1 })
+      .to('#iHandL .ih', { y: -7, duration: 0.1, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
+      .to('#iHandR .ih', { y: -7, duration: 0.1, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.14)
+      .to('#iHandL .ih', { y: -5, duration: 0.09, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.3)
+      .to({}, { duration: 0.12 });
+
+    const click = () => gsap.timeline()
+      .to(cursor, { scale: 0.8, duration: 0.07, ease: 'power1.in' })
+      .to(cursor, { scale: 1, duration: 0.1, ease: 'power1.out' });
+
+    gsap.set(scene, place(s0 * 0.95, 820, 600));
+    gsap.set(cursor, { x: 200, y: 150 });
+
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.to(scene, { autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0)
+      .to(scene, { ...place(s0, 820, 600), duration: 2.4, ease: 'power1.out' }, 0)
+      .add(() => typing.pause(), 1.9)
+      .to('#iHandR .ih, #iHandL .ih', { y: 0, duration: 0.15 }, 1.9)
+      .to('#iArmR', { attr: { x2: 1160, y2: 774 }, duration: 0.7, ease: 'power2.inOut' }, 2.0)
+      .to('#iHandR', { x: 1180, y: 774, duration: 0.7, ease: 'power2.inOut' }, 2.0)
+      .to('#iMouse', { scaleY: 0.92, transformOrigin: '50% 100%', duration: 0.08, yoyo: true, repeat: 1 }, 2.8)
+      .to(cursor, { autoAlpha: 1, duration: 0.2 }, 2.8)
+      .to(scene, { ...place(s1, scr.x + scr.w / 2, scr.y + scr.h / 2), duration: 1.7, ease: 'power3.inOut' }, 3.0)
+      .to(cursor, { keyframes: { x: [200, 182, 160, 140], y: [150, 128, 108, 98] }, duration: 1.2, ease: 'power2.inOut' }, 4.5)
+      .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 5.6)
+      .add(click(), 5.9)
+      .to('.desk__sel', { opacity: 1, duration: 0.1 }, 5.9)
+      .add(() => label.classList.add('is-sel'), 5.9)
+      .add(click(), 6.15)
+      .to('#fFront', { scaleY: 0.7, skewX: -4, svgOrigin: '120 174', duration: 0.45, ease: 'power2.out' }, 6.35)
+      .to('#fSheet', { y: -30, duration: 0.5, ease: 'power2.out' }, 6.4)
+      .to(cursor, { autoAlpha: 0, duration: 0.3 }, 6.6)
+      .to(desk, { scale: 3.4, duration: 1.1, ease: 'power3.in' }, 6.85)
+      .add(() => heroIn(), 7.2)
+      .to(intro, { autoAlpha: 0, duration: 0.8, ease: 'power2.inOut' }, 7.25);
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      typing.kill(); tl.kill();
+      intro.remove();
+      root.classList.remove('intro-lock');
+      if (lenis) lenis.start();
+      ScrollTrigger.refresh();
+      heroIn();
+    }
+    function skip() {
+      if (finished) return;
+      tl.pause();
+      heroIn();
+      gsap.to(intro, { autoAlpha: 0, duration: 0.5, ease: 'power2.out', onComplete: finish });
+    }
+    $('.intro__skip', intro).addEventListener('click', skip);
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
+  }
+  runIntro();
 
   /* Bow shakes when hovered or tapped */
   const ribbon = $('.hero__ribbon');
