@@ -100,16 +100,16 @@
     const cursor = $('.desk__cursor', intro);
     const label = $('.desk__label', intro);
     const vw = innerWidth, vh = innerHeight;
-    const W = 1500, H = 2000;
-    const scr = { x: 540, y: 556, w: 690, h: 580 };
-    const k = 2.363; // desktop is laid out at 292 x 258, scaled into the glass
+    const W = 852, H = 942;
+    const scr = { x: 120, y: 112, w: 636, h: 466 };
+    const k = 2.178; // desktop is laid out at 292 x 214, scaled into the glass
     const fit = (len, size, s, f) => (size * s <= len ? (len - size * s) / 2 : Math.min(0, Math.max(len - size * s, len / 2 - f * s)));
     const place = (s, fx, fy) => ({ scale: s, x: fit(vw, W, s, fx), y: fit(vh, H, s, fy) });
-    const s0 = Math.max(vw / W * 0.75, Math.min(vh / 1300, Math.max(vw / W, vh / H)));
-    const f0 = [877, 900];
+    const s0 = Math.min(vw * 0.82 / W, vh * 0.76 / H);
+    const f0 = [W / 2, H / 2];
     const s1 = Math.max(vw / scr.w, vh / scr.h) * 1.02;
     const focus = (s, fx, fy) => ({ scale: s, x: vw / 2 - fx * s, y: vh / 2 - fy * s });
-    const folderAt = [scr.x + 146 * k, scr.y + 118 * k];
+    const folderAt = [scr.x + 146 * k, scr.y + 100 * k];
     let finished = false;
 
     const click = () => gsap.timeline()
@@ -117,18 +117,18 @@
       .to(cursor, { scale: 1, duration: 0.1, ease: 'power1.out' });
 
     gsap.set(scene, place(s0 * 1.02, f0[0], f0[1]));
-    gsap.set(cursor, { x: 214, y: 192 });
+    gsap.set(cursor, { x: 214, y: 168 });
 
     const tl = gsap.timeline({ onComplete: finish, paused: true });
     tl.to(scene, { autoAlpha: 1, duration: 0.9, ease: 'power2.out' }, 0)
       .to(scene, { ...place(s0 * 1.1, f0[0], f0[1]), duration: 1.8, ease: 'power1.inOut' }, 0)
       // the CRT flickers on and the cursor appears
-      .to(screen, { keyframes: { opacity: [0, 0.6, 0.2, 0.9, 1] }, duration: 0.5, ease: 'none' }, 0.9)
+      .to(desk, { keyframes: { opacity: [0, 0.6, 0.2, 0.9, 1] }, duration: 0.5, ease: 'none' }, 0.9)
       .to(cursor, { autoAlpha: 1, duration: 0.2 }, 1.4)
       .to(scene, { ...focus(s1, scr.x + scr.w / 2, scr.y + scr.h / 2), duration: 1.7, ease: 'power3.inOut' }, 1.6)
       .to(desk, { filter: 'sepia(0) brightness(1) contrast(1)', duration: 1.2, ease: 'power2.inOut' }, 2.0)
       .to('.intro__crt', { opacity: 0, duration: 1, ease: 'power2.inOut' }, 2.2)
-      .to(cursor, { keyframes: { x: [214, 190, 164, 147], y: [192, 164, 138, 124] }, duration: 1.2, ease: 'power2.inOut' }, 3.2)
+      .to(cursor, { keyframes: { x: [214, 190, 164, 147], y: [168, 146, 124, 106] }, duration: 1.2, ease: 'power2.inOut' }, 3.2)
       .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 4.3)
       .add(click(), 4.6)
       .to('.desk__sel', { opacity: 1, duration: 0.1 }, 4.6)
