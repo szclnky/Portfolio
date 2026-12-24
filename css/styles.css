@@ -19,7 +19,7 @@
 
   /* type */
   --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
-  --f-serif: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --f-serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
   --f-caps: 'Jost', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
 
@@ -1107,8 +1107,8 @@ button { font: inherit; color: inherit; }
 }
 .lace--up { transform: scaleY(-1); }
 
-/* type system: script for the flourish (welcome to my), Bodoni Moda for the display word and the mark,
-   Cormorant for reading, Jost small caps for labels — a high-contrast didone ties the script and the serif together */
+/* type system — three fonts: Pinyon Script for the flourishes, Bodoni Moda for the display word, the mark and all reading text
+   (its optical sizes keep small text sturdy), Jost small caps for labels */
 :root { --f-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; }
 .hero__word {
   font-family: var(--f-display); font-weight: 500;
