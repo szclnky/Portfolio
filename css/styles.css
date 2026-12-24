@@ -1157,3 +1157,18 @@ button { font: inherit; color: inherit; }
 .hero__word { padding: .08em .265em .24em .2em; }   /* optical centre: the P's swash reaches further left than the o's tail */
 .hero__ribbon { right: clamp(-108px, -6.6vw, -46px); }
 @media (max-width: 560px) { .hero__ribbon { right: -12vw; } }
+
+/* black satin cloth behind the first and last sections */
+.hero, .footer { background: #141011 url(../assets/img/cloth.webp) center / cover no-repeat; }
+@media (max-width: 560px) { .hero { background-image: url(../assets/img/cloth-tall.webp); } }
+
+/* the hero, centred in its section: label, signature and buttons as one centred column */
+.hero { padding: clamp(60px, 6.5vw, 96px) 0; }
+.hero__title { margin-top: 0; }
+.hero__lockup { display: flex; flex-direction: column; align-items: center; }
+.hero__welcome { position: static; margin: 0 0 -.4em; padding-left: .42em; transform: none; }   /* padding balances the trailing letter-spacing */
+.hero__ribbon { top: 15%; right: clamp(-94px, -5.7vw, -40px); }
+@media (max-width: 560px) {
+  .hero__welcome { position: static; margin: 0 0 -.3em; }
+  .hero__ribbon { top: 12%; right: -9.5vw; }
+}
