@@ -57,14 +57,16 @@
 .intro__skip:hover { background: var(--ink); color: var(--ivory); }
 
 
-/* the dive: a vector copy of the folder, drawn at full size, flies up to fill the view */
-.intro__dive { position: absolute; z-index: 1; opacity: 0; pointer-events: none; will-change: transform, opacity; backface-visibility: hidden; }
-.intro__dive svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .desk__icon { transform-origin: 50% 60%; }
 .desk__cursor { transform-origin: .29px .29px; }
 .intro__vignette { z-index: 2; }
-.intro__dive svg { position: absolute; inset: 0; }
-.intro__dive-lace { will-change: opacity; }
 /* the screen's glass: a soft studio reflection that clears as the camera moves in */
 .intro__glass { position: absolute; inset: 0; pointer-events: none; z-index: 1; will-change: opacity;
   background: linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 34%, rgba(255,255,255,0) 35.5%, rgba(255,255,255,0) 100%); }
+
+/* the fly-through: the folder as a real 3D object, the camera travelling into it */
+.intro__portal { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; overflow: hidden; }
+.portal__world { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.portal__layer { position: absolute; inset: 0; will-change: transform, opacity; }
+.portal__layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.portal__shade { position: absolute; background: #0A0808; opacity: 0; will-change: opacity; }

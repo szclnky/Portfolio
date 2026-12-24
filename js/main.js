@@ -136,7 +136,7 @@
       return shot(s, a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u);
     };
     const camCss = (p) => `translate3d(${(vw / 2 - p.x * p.s).toFixed(2)}px, ${(vh / 2 - p.y * p.s).toFixed(2)}px, 0) scale(${p.s.toFixed(5)})`;
-    const DIVE = 2800, DIVE_MS = 1000;
+    const DIVE = 2800, DIVE_MS = 1200;
     const segs = [[A, B, 1050, ease.out], [B, C, 1050, ease.inOut], [C, D, DIVE - 2100, ease.sine], [D, E, DIVE_MS, ease.inOut]];
     const total = segs.reduce((n, sg) => n + sg[2], 0);
     const camFrames = [];
@@ -152,34 +152,69 @@
     camFrames[camFrames.length - 1].offset = 1;
     scene.style.transform = camFrames[0].transform;
 
-    // ---------- the dive: a crisp vector copy of the folder flies up to fill the view ----------
-    // it is drawn at its final size, so it stays sharp all the way in
-    // px per folder unit at the end: the velvet front (8..232 x 42..174) must cover the view around the tap point
-    const unit = Math.max(Qx / 70, (vw - Qx) / 142, Qy / 67, (vh - Qy) / 49) * 1.2;
-    const dive = d.createElement('div');
-    dive.className = 'intro__dive';
-    const makeArt = (withLace) => {
+    // ---------- the fly-through: the folder becomes a real 3D object and the camera travels into it ----------
+    // px per folder unit, chosen so the back of the folder covers the whole view around the tap point at the end
+    const u = Math.max(Qx / 66, (vw - Qx) / 146, Qy / 103, (vh - Qy) / 55) * 1.04;
+    const k0 = (U * K * D.s) / u;                              // apparent scale at the start: exactly the real folder
+    const P = 170 * u;                                         // the lens: perspective distance
+    const END = 1.35;                                          // apparent scale of the back panel when we arrive
+    const portal = d.createElement('div');
+    portal.className = 'intro__portal';
+    portal.style.perspective = `${P.toFixed(1)}px`;
+    portal.style.perspectiveOrigin = `${Qx.toFixed(2)}px ${Qy.toFixed(2)}px`;   // the camera aims at the tap point
+    const world = d.createElement('div');
+    world.className = 'portal__world';
+    Object.assign(world.style, {
+      left: `${(Qx - FX * u).toFixed(2)}px`, top: `${(Qy - FY * u).toFixed(2)}px`,
+      width: `${(240 * u).toFixed(2)}px`, height: `${(180 * u).toFixed(2)}px`,
+    });
+    const part = (keep) => {
       const art = icon.cloneNode(true);
       art.removeAttribute('class');
-      const defs = art.querySelector('defs');
-      if (defs) defs.remove();                                 // reuse the original gradients and lace
-      if (!withLace) { const lace = art.querySelector('g[clip-path]'); if (lace) lace.remove(); }
+      [...art.children].forEach((n) => { if (!keep(n)) n.remove(); });   // gradients come from the original's defs
       art.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
       return art;
     };
-    const laceArt = makeArt(true);
-    laceArt.classList.add('intro__dive-lace');
-    dive.append(makeArt(false), laceArt);                      // velvet below, lace on its own layer above
-    Object.assign(dive.style, {
-      left: `${Qx - FX * unit}px`, top: `${Qy - FY * unit}px`,
-      width: `${240 * unit}px`, height: `${180 * unit}px`,
-      transformOrigin: `${FX * unit}px ${FY * unit}px`,
-    });
-    intro.insertBefore(dive, vignette);
-    const k0 = (U * K * D.s) / unit;                           // starts exactly on top of the real folder
-    const diveFrames = [];
-    for (let i = 0; i <= 70; i++) diveFrames.push({ transform: `scale(${Math.pow(k0, 1 - ease.inOut(i / 70)).toFixed(5)})` });
-    dive.style.transform = diveFrames[0].transform;
+    const layer = (cls, art) => {
+      const el = d.createElement('div');
+      el.className = 'portal__layer ' + cls;
+      el.append(art);
+      world.append(el);
+      return el;
+    };
+    const backL = layer('portal__back', part((n) => n.tagName.toLowerCase() === 'path'));
+    const sheetL = layer('portal__sheet', part((n) => n.id === 'fSheet'));
+    const flapL = layer('portal__flap', part((n) => n.id === 'fFront'));
+    const shade = d.createElement('div');                      // the flap darkens as it tips away from the light
+    shade.className = 'portal__shade';
+    Object.assign(shade.style, { left: `${8 * u}px`, top: `${42 * u}px`, width: `${224 * u}px`, height: `${132 * u}px`, borderRadius: `${12 * u}px` });
+    flapL.append(shade);
+    flapL.style.transformOrigin = `${120 * u}px ${174 * u}px`;  // hinged along its bottom edge
+    portal.append(world);
+    intro.insertBefore(portal, vignette);
+
+    const clamp = (x) => Math.min(1, Math.max(0, x));
+    const span = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+    const worldF = [], flapF = [], shadeF = [], sheetF = [];
+    const N = 90;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      // the camera: one continuous push forward, at an even perceived speed
+      const e = ease.inOut(t);
+      const sb = Math.pow(k0, 1 - e) * Math.pow(END, e);
+      const Z = P - P / sb;
+      worldF.push({ transform: `translate3d(0, 0, ${Z.toFixed(2)}px)` });
+      // the flap swings open toward us and passes below the lens; gone well before it could reach the camera
+      const fa = ease.inOut(span(t, 0, 0.5));
+      flapF.push({ transform: `translate3d(0, 0, ${(3 * u).toFixed(2)}px) rotateX(${(-82 * fa).toFixed(3)}deg)`, opacity: (1 - ease.sine(span(t, 0.4, 0.6))).toFixed(4) });
+      shadeF.push({ opacity: (0.55 * fa).toFixed(4) });
+      // the sheet slides up and out of the way, opening the dark inside of the folder
+      const sa = ease.inOut(span(t, 0.06, 0.55));
+      sheetF.push({ transform: `translate3d(0, ${(-112 * u * sa).toFixed(2)}px, ${(1.5 * u).toFixed(2)}px)`, opacity: (1 - ease.sine(span(t, 0.38, 0.58))).toFixed(4) });
+    }
+    world.style.transform = worldF[0].transform;
+    flapL.style.transform = flapF[0].transform;
+    sheetL.style.transform = sheetF[0].transform;
 
     // ---------- the cursor: straight to the tap point, its tip exactly on it ----------
     const TIP = 0.29;                                          // the arrow's tip inside its own box, in desktop px
@@ -216,13 +251,19 @@
       play($('.desk__sel', intro), fade(0, 1), { delay: 2510, duration: 90, easing: 'ease-out' });
       later(() => label.classList.add('is-sel'), 2510);
       play(cursor, fade(1, 0), { delay: DIVE, duration: 150, easing: 'ease-in' });
-      play(laceArt, fade(1, 0), { delay: DIVE + 120, duration: 480, easing: 'ease-in-out' });
-      play(dive, fade(1, 1), { delay: DIVE, duration: DIVE_MS });
-      play(dive, diveFrames, { delay: DIVE, duration: DIVE_MS, easing: 'linear' });
-      // the velvet fills the view, and the hero (the same black) carries on from it
-      later(heroIn, DIVE + 700);
-      play(intro, fade(1, 0), { delay: DIVE + 750, duration: 500, easing: 'cubic-bezier(.4,0,.2,1)' });
-      later(finish, DIVE + 1300);
+      // the 3D folder takes the real one's place, exactly on top of it, and the camera flies in
+      play(portal, fade(1, 1), { delay: DIVE, duration: DIVE_MS + 600 });
+      play(icon, fade(1, 0), { delay: DIVE, duration: 160, easing: 'ease-out' });
+      play($('.desk__sel', intro), fade(1, 0), { delay: DIVE, duration: 240, easing: 'ease-out' });
+      const fly = { delay: DIVE, duration: DIVE_MS, easing: 'linear' };
+      play(world, worldF, fly);
+      play(flapL, flapF, fly);
+      play(shade, shadeF, fly);
+      play(sheetL, sheetF, fly);
+      // the dark inside of the folder fills the view, and the hero (the same black) carries on from it
+      later(heroIn, DIVE + 900);
+      play(intro, fade(1, 0), { delay: DIVE + 950, duration: 450, easing: 'cubic-bezier(.4,0,.2,1)' });
+      later(finish, DIVE + 1450);
     }
 
     function finish() {
