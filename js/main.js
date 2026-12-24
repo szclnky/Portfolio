@@ -99,13 +99,13 @@
     const cursor = $('.desk__cursor', intro);
     const label = $('.desk__label', intro);
     const vw = innerWidth, vh = innerHeight;
-    const W = 1900, H = 1724;
-    const scr = { x: 272, y: 224, w: 1140, h: 828 };
-    const k = 3.904; // desktop is laid out at 292 x 212, scaled into the glass
+    const W = 2064, H = 1833;
+    const scr = { x: 291, y: 393, w: 1485, h: 819 };
+    // the desktop inside is laid out at 292 x 161 and scaled into the screen
 
     // camera states, as transforms (the camera runs on the compositor for smoothness)
     const cam = (s, fx, fy) => `translate3d(${(vw / 2 - fx * s).toFixed(2)}px, ${(vh / 2 - fy * s).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
-    const s0 = Math.min(vw * 0.82 / W, vh * 0.78 / H);
+    const s0 = Math.min(vw * 0.9 / W, vh * 0.88 / H);
     const s1 = Math.max(vw / scr.w, vh / scr.h) * 1.02;
     const wide = cam(s0 * 0.94, W / 2, H / 2);
     const near = cam(s0, W / 2, H / 2);
@@ -123,17 +123,16 @@
       .to(cursor, { scale: 0.8, duration: 0.07, ease: 'power1.in' })
       .to(cursor, { scale: 1, duration: 0.12, ease: 'power1.out' });
 
-    gsap.set(cursor, { x: 214, y: 166, force3D: true });
+    gsap.set(cursor, { x: 214, y: 124, force3D: true });
 
     const tl = gsap.timeline({ onComplete: finish, paused: true });
     tl.add(() => move([{ transform: wide }, { transform: near }], 1700, 'cubic-bezier(.25,.1,.25,1)'), 0)
       .to(scene, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0)
-      // the CRT flickers on and the cursor appears
-      .to(desk, { keyframes: { opacity: [0, 0.6, 0.2, 0.9, 1] }, duration: 0.5, ease: 'none' }, 0.95)
+      // the screen wakes and the cursor appears
+      .to(desk, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 0.95)
       .to(cursor, { opacity: 1, duration: 0.2 }, 1.45)
       .add(() => move([{ transform: near }, { transform: screenShot }], 1800, 'cubic-bezier(.65,0,.35,1)'), 1.7)
-      .to('.intro__crt', { opacity: 0, duration: 1.2, ease: 'power1.inOut' }, 2.4)
-      .to(cursor, { keyframes: { x: [214, 192, 166, 147], y: [166, 140, 118, 102] }, duration: 1.3, ease: 'power2.inOut' }, 3.4)
+      .to(cursor, { keyframes: { x: [214, 192, 166, 147], y: [124, 104, 88, 78] }, duration: 1.3, ease: 'power2.inOut' }, 3.4)
       .to('.desk__icon', { y: -1.5, duration: 0.25, ease: 'power2.out' }, 4.55)
       .add(click(), 4.85)
       .to('.desk__sel', { opacity: 1, duration: 0.12 }, 4.85)
