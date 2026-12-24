@@ -115,7 +115,7 @@
     const scx = scr.x + scr.w / 2, scy = scr.y + scr.h / 2;
     const lift = 0;
     const iconX = scr.x + 114 * K, iconY = scr.y + (65 + lift) * K;
-    const FX = 80, FY = 115;          // the tap point: on the black velvet of the folder, in folder units
+    const FX = 120, FY = 93;          // the tap point: the exact centre of the folder (viewBox 8..232 x 12..174), in folder units
     const fx = iconX + FX * U * K, fy = iconY + FY * U * K;
     const A = shot(s0 * 0.94, 1017, 930), B = shot(s0, 1017, 912);
     const C = shot(s1, scx, scy);
@@ -154,7 +154,7 @@
 
     // ---------- the fly-through: the folder becomes a real 3D object and the camera travels into it ----------
     // px per folder unit, chosen so the back of the folder covers the whole view around the tap point at the end
-    const u = Math.max(Qx / 66, (vw - Qx) / 146, Qy / 103, (vh - Qy) / 55) * 1.04;
+    const u = Math.max(Qx / (FX - 14), (vw - Qx) / (226 - FX), Qy / (FY - 12), (vh - Qy) / (170 - FY)) * 1.04;
     const k0 = (U * K * D.s) / u;                              // apparent scale at the start: exactly the real folder
     const P = 170 * u;                                         // the lens: perspective distance
     const END = 1.35;                                          // apparent scale of the back panel when we arrive
