@@ -1168,3 +1168,6 @@ button { font: inherit; color: inherit; }
   .hero__welcome { position: static; margin: 0 0 -.3em; }
   .hero__ribbon { top: 12%; right: -9.5vw; }
 }
+/* "welcome to my" set to the left, above the P */
+.hero__welcome { align-self: flex-start; margin-left: 9%; padding-left: 0; }
+@media (max-width: 560px) { .hero__welcome { margin-left: 9%; } }
